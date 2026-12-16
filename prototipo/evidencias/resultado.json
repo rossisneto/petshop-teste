@@ -1,0 +1,39 @@
+{
+ "index_html_sha256": "c77beb49eccf2501a87f98b8fbc00c59009a663eaae0cf523400ae05c5e37d97",
+ "aprovados": 29,
+ "total": 29,
+ "resultados": {
+  "J1.1 petshop, rótulo de demonstração e vitrine": true,
+  "J1.2 cada serviço com descrição, 3 preços e rótulo fictício": true,
+  "J1.3 endereço, telefone, WhatsApp, horário e rótulo fictício": true,
+  "J2.1 Agendar leva ao formulário": true,
+  "J2.2 limites de data: de amanhã a 60 dias": true,
+  "J2.2 resumo com serviço, porte, pet e total": true,
+  "J2.3 confirmação simulada com resumo correto": true,
+  "J2.3 confirmar de novo não duplica": true,
+  "J2.C7 trocar porte remove a confirmação e recalcula": true,
+  "J2.C8 recarregar limpa tudo, sem cookie nem armazenamento": true,
+  "J2.A2 recusa: sem serviço": true,
+  "J2.A2 recusa: sem porte": true,
+  "J2.A2 recusa: sem nome": true,
+  "J2.A2 recusa: nome só com espaços": true,
+  "J2.A2 recusa: nome com 1 letra": true,
+  "J2.A2 recusa: sem data": true,
+  "J2.A2 recusa: sem horário": true,
+  "J2.A2 recusa: domingo": true,
+  "J2.A2 recusa: hoje": true,
+  "J2.A2 recusa: além de 60 dias": true,
+  "J2.C6 sábado só tem horários antes das 13h": true,
+  "J2.C5 horário ocupado fica desabilitado": true,
+  "Fuso: 'amanhã' segue o dia local, não o UTC": true,
+  "RNF-2 opções e confirmação acionadas por teclado": true,
+  "RNF-2 sem rolagem horizontal em 360 px": true,
+  "RNF-2 sem rolagem horizontal em 390 px": true,
+  "RNF-2 sem rolagem horizontal em 1440 px": true,
+  "RNF-3 só GET para o próprio servidor": true,
+  "Sem erros de JavaScript": true
+ },
+ "observacoes": {
+  "pagina_aberta_na_virada_do_dia_aceita_data_de_hoje": true
+ }
+}
