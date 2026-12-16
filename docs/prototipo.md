@@ -28,6 +28,9 @@ origem tem data de modificação 2026-12-16 12:52 UTC.
 
 - sha256: `c77beb49eccf2501a87f98b8fbc00c59009a663eaae0cf523400ae05c5e37d97`
 
+**Mudança posterior:** a tarefa 5.1 alterou textos de rótulo no `index.html`, então o arquivo atual não tem mais esse sha256. A versão
+validada está no commit `4098532`. Detalhes em [`inventario-dados.md`](inventario-dados.md), seção 3.
+
 **Limite desta conferência:** o commit `5d53340…` pertence a um repositório do Chief ao qual o executor não tem acesso. A ligação
 entre ele e este arquivo vem do texto do registro, não de comparação de conteúdo. Para conferir, quem tem acesso roda
 `git show 5d53340:<caminho>/index.html | sha256sum` e compara com o valor acima.
