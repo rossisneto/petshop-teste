@@ -4,6 +4,7 @@
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
 - Situação: **RASCUNHO. Problema ainda não validado pelo PO (seção 6).**
+- Atualizado em 2026-12-16 (UTC): rascunho aceito como base do teste e mesclado pelo PR #1; falta a validação formal do PO.
 
 ## 1. Contexto
 
@@ -62,7 +63,11 @@ funciona, não que resolve o problema. Preços, endereço e ocupação são fict
 | Critério | Situação |
 |---|---|
 | Pelo menos uma hipótese de valor com evidência de usuário ou dado registrada | Atendido no rascunho: H1, com E1 a E3 |
-| Problema validado pelo PO com data | **Pendente** |
+| Problema validado pelo PO com data | **Pendente:** falta a aprovação do PO na etapa 1 do wizard ou o registro abaixo preenchido por ele |
+
+O coordenador registrou no Flow a fala do PO "Arruma tudo ai" (2026-12-16, 13:35 BRT, 16:35 UTC) e o aceite dos rascunhos
+como base do teste. No mesmo registro, deixou a aprovação formal das etapas 1, 2 e 10 com o PO humano (R-03). Por isso nem
+essa fala nem o merge do PR #1 contam aqui como validação do problema.
 
 Registro a ser preenchido pelo PO, não por agente:
 
