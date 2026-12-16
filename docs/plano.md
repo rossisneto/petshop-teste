@@ -3,14 +3,17 @@
 - Tarefa: `petshop-teste-1-1` (EAP 1.1, marco F3)
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
-- Situação: **RASCUNHO. Não aprovado pelo PO e ainda não registrado no Flow.**
+- Situação: **RASCUNHO. Falta a aprovação formal do PO nas etapas 2 e 10 do wizard.**
+- Atualizado em 2026-12-16 (UTC): o coordenador informou no Flow, às 16:38 UTC, que gravou as etapas 2 e 10. O executor não
+  consegue conferir a gravação, porque a leitura do wizard responde 403 para o papel dele.
 
-O conteúdo das seções 2 a 5 está em `plano-wizard.json`, no formato das etapas 2 e 10 do wizard.
+O conteúdo das seções 2 a 5 está em `plano-wizard.json`, no formato das etapas 2 e 10 do wizard. O JSON
+é o texto enviado ao coordenador e não foi alterado; a situação atual de I1 e D1 está só neste arquivo.
 
 ## 1. O que o PO precisa decidir
 
 1. Aprovar, ajustar ou recusar o TAC, a baseline e o RAID.
-2. Criar o repositório privado `rossisneto/petshop-teste` ou autorizar o executor a criar (I1).
+2. ~~Criar o repositório privado `rossisneto/petshop-teste`.~~ Resolvido em 2026-12-16 (I1).
 3. Escolher o destino das tarefas 12.1 e 12.2, que pressupõem uso real (I2). **Recomendação:** adaptar a 12.1 para rollback
    local e retirar a 12.2, ligando o encerramento (1.2) à 12.1. A baseline passaria a 23 tarefas.
 4. Confirmar que a homologação pode ser feita em ambiente local (A1).
@@ -89,11 +92,11 @@ Os donos são propostos. Cada um precisa confirmar.
 | R2 | Risco | Dado fictício é tomado por real, ou a página passa a coletar dado pessoal | baixa | alto | Manter o rótulo de demonstração e o teste de zero requisição externa em todo SHA | claude (executor) |
 | R3 | Risco | Agente registra aprovação no lugar do PO e o teste do wizard perde validade | baixa | alto | Aceitar só decisão gravada em sessão humana; o revisor confere o autor do registro | codex (revisor) |
 | R4 | Risco | O protótipo já pronto leva a pular discovery e validação | média | médio | Tratar o index.html como rascunho até o PO validar a tarefa 3.2 | chief-petshop (coordenador) |
-| I1 | Problema | O repositório rossisneto/petshop-teste não é encontrado no GitHub, então não há onde fazer push | — | alto | PO ou coordenador cria o repositório privado ou autoriza o executor a criar | PO |
+| I1 | Problema | **Resolvido em 2026-12-16.** O repositório rossisneto/petshop-teste não era encontrado no GitHub | — | alto | Repositório criado; rascunhos mesclados pelo PR #1 | PO |
 | I2 | Problema | As tarefas 12.1 e 12.2 pedem alertas, rollback e 30 dias de uso real, mas o projeto não prevê publicação | — | médio | PO escolhe entre retirar, adaptar ao ambiente local ou incluir publicação no escopo | PO |
 | I3 | Problema | Nenhuma tarefa depende da 1.1, então o trabalho pode avançar sem plano aprovado | — | médio | Coordenador decide se a 1.1 vira predecessora das tarefas de F4 | chief-petshop (coordenador) |
 | A1 | Premissa | Um ambiente local identificado por SHA serve como ambiente de homologação | — | — | PO confirma ao aprovar o TAC; se recusar, rever escopo e baseline | PO |
-| D1 | Dependência | O executor recebe 403 no wizard, onde TAC, baseline e RAID são gravados | — | — | Coordenador grava as etapas 2 e 10 a partir deste arquivo, ou libera a escrita ao executor | chief-petshop (coordenador) |
+| D1 | Dependência | O executor recebe 403 no wizard, onde TAC, baseline e RAID são gravados | — | — | Gravação das etapas 2 e 10 informada pelo coordenador em 2026-12-16; falta conferência por quem lê o wizard | chief-petshop (coordenador) |
 
 ## 5. DoR e DoD
 
@@ -118,8 +121,12 @@ Os donos são propostos. Cada um precisa confirmar.
 
 | Critério | Situação |
 |---|---|
-| TAC com escopo dentro e fora, critérios de sucesso e aprovação do PO registrados | **Pendente:** conteúdo redigido; faltam o registro no Flow e a aprovação do PO |
-| Baseline e RAID com dono para cada risco alto | **Pendente:** todo item de impacto alto tem dono proposto; falta o registro no Flow |
+| TAC com escopo dentro e fora, critérios de sucesso e aprovação do PO registrados | **Pendente:** conteúdo redigido e gravação informada pelo coordenador; falta a aprovação do PO |
+| Baseline e RAID com dono para cada risco alto | **Pendente:** todo item de impacto alto tem dono proposto e a gravação foi informada pelo coordenador; falta a aprovação do PO |
 
 A aprovação deve ser feita pelo PO na própria sessão do wizard, nas etapas 2 e 10. Assinatura neste arquivo não substitui
 esse registro.
+
+O coordenador registrou no Flow a fala do PO "Arruma tudo ai" (2026-12-16, 13:35 BRT) e o aceite dos rascunhos como base do
+teste. No mesmo registro, deixou a aprovação formal das etapas 1, 2 e 10 com o PO humano (R-03). Por isso ela não conta aqui
+como aprovação do TAC, nem como resposta aos itens 3 e 4 da seção 1.
