@@ -3,55 +3,72 @@
 - Tarefa: `petshop-teste-2-2` (EAP 2.2, marco F0, TAC-PETSHOP-TESTE)
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
-- Recomendação: **GO_CONDICIONADO**
-- Decisão do PO: **PENDENTE** (seção 5). Recomendação não é decisão.
+- Recomendação do Flow sobre a avaliação decidida: **GO** (regra VIAB-GO)
+- Decisão do PO: **GO**, registrada por `rossi` (pessoa, papel `po`) em **2026-12-16**
 
-O mesmo conteúdo está em `viabilidade-wizard.json`, no formato da etapa 4 do wizard, com status `rascunho`.
+As seções 1 e 2 e `viabilidade-wizard.json` reproduzem o wizard do Flow na versão 68, lida em 2026-12-16, 20:19 UTC. As seções
+3 a 5 são do executor e não fazem parte do que o PO decidiu.
 
-## 1. Avaliação
+## 1. Decisão do PO
+
+| Campo | Valor |
+|---|---|
+| Decisão | **GO** |
+| Decidido por | `rossi` (pessoa, papel `po`) |
+| Data | 2026-12-16 |
+| Justificativa registrada | "aprovacao de viabilidade pelo po" |
+| Situação | Vigente; não está desatualizada nem expirada |
+
+A etapa 4 (Viabilidade) também está aprovada por `rossi` (pessoa, `po`), na mesma data, com a nota "aprovado po".
+
+**Como conferir:** `GET /api/projects/petshop-teste/wizard`, campos `viability.decisao` e `stages[]` (item com `n` = 4).
+
+**Por que vale como decisão humana:** no código do Flow (`wizard_api.py`, funções `_viab_decision` e `_require_po_human`), só a
+sessão humana do PO grava essa decisão; qualquer outro autor recebe 403. O wizard guarda a data, sem a hora.
+
+## 2. Avaliação nas 7 dimensões
+
+É a avaliação sobre a qual o PO decidiu. Textos copiados do wizard; responsável registrado: `chief-petshop`.
 
 | Dimensão | Classificação | Justificativa | Evidência |
 |---|---|---|---|
-| Técnica | Alta | Página única em HTML e JavaScript, sem backend nem integração. O protótipo já executa J1 e J2 nos casos verificados. | Seção 4 |
-| Econômica | **N/V** | Motivo: nenhum custo, teto em dinheiro ou retorno esperado foi informado. Há só limites de esforço: 5520 minutos de agentes e 126 a 362 horas humanas estimadas pelo modelo. | [Plano][p], seção 3 |
-| Operacional | Média | Sem loja, cliente ou publicação, não há operação a sustentar. O ponto fraco é a espera por decisões do PO, que já parou as tarefas 1.1 e 2.1. | [Plano][p], seções 2 e 4 (R1); eventos de impedimento das duas tarefas no Flow |
-| Comercial e estratégica | Média | O valor é interno: testar o wizard do Flow. O valor para tutores tem só apoio indireto de pesquisas de terceiros, e o ganho para a loja não foi verificado. | [Discovery][d], seções 3 e 4; [plano][p], seção 2 |
-| Dados | Alta | Todos os dados são fictícios e rotulados na tela. Nada é gravado, e o teste não registrou requisição externa. | Seção 4 |
-| Capacidade de execução | Média | Há executor e revisor distintos, e a tarefa 2.1 foi concluída e aprovada. A tarefa 1.1 foi reprovada em 2026-12-16 e o plano ainda precisa de correção. | Flow: 2.1 encerrada; 1.1 reprovada (evento v31) |
-| Jurídica, segurança e conformidade | Média | O protótipo não coleta, envia nem guarda dado pessoal e não será publicado. É leitura técnica do executor; não houve parecer jurídico. | Seção 4; [plano][p], seção 2 (fora do escopo) |
+| Técnica | Alta | Página estática em HTML/CSS/JS, sem backend nem integrações; o time já domina o DNA Nexx, usa lib GSAP | Escopo do TAC: só front, preview local |
+| Econômica | Alta | Sem custo novo: sem hospedagem, sem API paga, executado com recursos já existentes | Restrição do PO: sem gasto novo |
+| Operacional | Alta | Nada vai para produção; o preview é servido localmente só para a UAT do PO | TAC fora de escopo: publicação |
+| Comercial e estratégica | Média | Valor é interno: validar o wizard do Flow ponta a ponta antes de usá-lo em clientes reais | Objetivo do TAC |
+| Dados | Alta | Somente dados fictícios rotulados como demonstração; nenhum dado real de cliente é coletado ou gravado | Fora de escopo: dados reais e gravação |
+| Capacidade de execução | Alta | Uma página com duas jornadas cabe numa entrega curta de um agente de front | EAP prevista de poucos pacotes |
+| Jurídica, segurança e conformidade | Alta | Sem coleta de dados pessoais, sem segredo, sem publicação; o formulário não envia nada | Piso do DNA para protótipo |
 
-O plano citado é a versão reprovada na revisão. Os achados tratam da aprovação do PO e do registro no Flow. Se a correção
-mudar escopo ou orçamento, este parecer precisa ser revisto.
+Nenhuma dimensão está em N/V e nenhuma tem condição. Por isso a regra do Flow (`wizard/viability.py`, `recomendar`) resulta em GO.
 
-[p]: https://github.com/rossisneto/petshop-teste/blob/7dbf0c99dc563aed92a7e1abbf38a0c964a1e9e6/docs/plano.md
-[d]: https://github.com/rossisneto/petshop-teste/blob/4717d616c4b84fd164178257ad6969d88ce56e27/docs/discovery.md
+## 3. Diferenças da análise do executor
 
-## 2. Recomendação
+A versão anterior deste parecer (commit `08e4a9c`) foi escrita sem acesso ao wizard e recomendava GO_CONDICIONADO. **O PO
+decidiu GO, sem condições, e é essa decisão que vale.** Não há registro de que o PO tenha considerado aquela versão.
 
-**GO_CONDICIONADO.** Nenhuma dimensão é inviável e nenhuma das críticas (técnica, dados e jurídica) está em N/V. A
-econômica está em N/V e, pela regra do Flow (`wizard/viability.py`, `recomendar`), só permite seguir com condição, dono e prazo.
-
-| # | Condição | Dono proposto | Prazo proposto |
+| Dimensão | Executor | Wizard | Motivo da diferença |
 |---|---|---|---|
-| C1 | Informar um teto de gasto ou declarar que não haverá gasto além da estrutura existente | PO | 2026-12-23 |
-| C2 | Versionar `index.html` e `e2e.py` no repositório; hoje existem só na VPS, então nenhum SHA reproduz o resultado | claude (executor) | 2026-12-23 |
-| C3 | Corrigir o plano (1.1) e obter a aprovação da revisão antes de iniciar as tarefas do marco F4 | chief-petshop (coordenador) | 2026-12-23 |
-| C4 | Manter sem publicação e sem dado real; se isso mudar, refazer este parecer antes | PO | 2026-12-23 para confirmar; vale durante todo o projeto |
+| Econômica | N/V | Alta | O executor não conhecia a restrição "sem gasto novo", registrada no wizard |
+| Operacional | Média | Alta | O executor pesou a espera por decisões do PO, que parou as tarefas 1.1 e 2.1 |
+| Capacidade de execução | Média | Alta | A tarefa 1.1 estava reprovada; foi encerrada depois, em 2026-12-16 |
+| Jurídica, segurança e conformidade | Média | Alta | Nenhuma das duas avaliações teve parecer jurídico |
 
-Donos e prazos são proposta do autor e dependem de confirmação.
+As outras três classificações coincidem. Uma correção de fato: a justificativa técnica cita a biblioteca GSAP, mas o
+`index.html` verificado na seção 5 não a usa. Isso não muda a classificação.
 
-## 3. O que cada decisão significa
+## 4. Pontos a acompanhar
 
-| Decisão | Efeito |
+São recomendações do executor, não condições da decisão.
+
+| Antes era | Situação em 2026-12-16 |
 |---|---|
-| GO | Segue sem condições. Contraria a regra do Flow enquanto a econômica estiver em N/V |
-| **GO_CONDICIONADO** (recomendada) | Segue para a tarefa 6.1, com C1 a C4 |
-| POC | Autoriza só o experimento (6.1 a 6.3) e exige nova decisão depois dele. Hipótese, prazo e critério de sucesso teriam de ser definidos |
-| NO_GO | Encerra o projeto |
+| C1, teto de gasto | Resolvido: o wizard registra "sem gasto novo" |
+| C2, versionar `index.html` e `e2e.py` | **Aberto.** Os arquivos não estão neste repositório. Recomendo versioná-los até a tarefa 3.2 |
+| C3, corrigir o plano (1.1) | Resolvido: tarefa 1.1 encerrada |
+| C4, sem publicação e sem dado real | Já é limite do escopo do TAC. Se mudar, a viabilidade precisa ser reavaliada |
 
-GO_CONDICIONADO não dispensa o experimento: ele já está na EAP (6.1 a 6.3), e a 6.3 traz nova decisão do PO.
-
-## 4. Verificação do protótipo
+## 5. Verificação do protótipo
 
 - Executado em 2026-12-16, 19:50 UTC, com `python3 e2e.py <url local> <pasta>`: **11 de 11** verificações aprovadas.
 - Cobre J1, J2, campos obrigatórios vazios, ausência de requisição externa e largura de 390 px.
@@ -62,21 +79,12 @@ GO_CONDICIONADO não dispensa o experimento: ele já está na EAP (6.1 a 6.3), e
 **Limites:** o teste mostra que a tela funciona, não que resolve o problema do tutor. Não é teste de segurança nem de
 acessibilidade.
 
-## 5. Decisão do PO
-
-| Campo | Valor |
-|---|---|
-| Decisão | PENDENTE |
-| Decidido por | PENDENTE |
-| Data | PENDENTE |
-| Justificativa (mínimo de 20 caracteres) | PENDENTE |
-
-O registro precisa ser feito pelo PO **com a própria conta**, no wizard (etapa 4) ou no desbloqueio da tarefa no Flow. Em
-2026-12-16, a revisão da tarefa 1.1 recusou uma aprovação do PO gravada por agente.
+A verificação é da versão anterior deste parecer. Na revisão deste parecer, em 2026-12-16, os dois arquivos tinham os mesmos sha256; o teste
+não foi executado de novo.
 
 ## 6. Aceite
 
 | Critério | Situação |
 |---|---|
-| As 7 dimensões têm classificação, justificativa, evidência ou N/V com motivo | Atendido: seção 1 (6 classificadas, 1 N/V com motivo) |
-| Decisão registrada por PO humano com data | **Pendente**: seção 5 |
+| As 7 dimensões têm classificação, justificativa, evidência ou N/V com motivo | Atendido: seção 2 |
+| Decisão GO, GO_CONDICIONADO, POC ou NO_GO registrada por PO humano com data | Atendido: seção 1 (GO, `rossi`, 2026-12-16) |
