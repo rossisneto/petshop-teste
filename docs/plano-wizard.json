@@ -33,19 +33,19 @@
         "Testes E2E positivos e negativos de J1 e J2 aprovados no SHA homologado: 100%",
         "Requisições para fora da página durante J1 e J2: 0",
         "Telas com dado fictício sem rótulo: 0",
-        "Entregas da EAP encerradas no Flow com evidência e revisão de outro agente: 24 de 24, ou o total da baseline que o PO aprovar"
+        "Entregas da EAP encerradas no Flow com evidência e revisão de outro agente: 23 de 23"
       ],
       "viability": "N/V: depende da tarefa petshop-teste-2-2 e da decisão do PO",
       "rr01": "Reaproveita o Flow como registro do projeto, o modelo de EAP poc do wizard e o index.html e o e2e.py já existentes. Nenhum serviço novo."
     },
     "milestones": [
-      {"milestone_id": "F0", "title": "Discovery, viabilidade e hipótese da PoC", "task_count": 3, "exit_criteria": "Problema validado, viabilidade decidida e critério da PoC aprovado pelo PO, com data"},
-      {"milestone_id": "F1", "title": "Produto e protótipo", "task_count": 2, "exit_criteria": "J1 e J2 documentadas e protótipo validado pelo PO"},
-      {"milestone_id": "F2", "title": "Arquitetura e dados", "task_count": 2, "exit_criteria": "ADR aprovada e toda fonte de dado com origem declarada"},
-      {"milestone_id": "F3", "title": "Plano do projeto", "task_count": 1, "exit_criteria": "TAC, baseline e RAID aprovados pelo PO no Flow"},
-      {"milestone_id": "F4", "title": "Incrementos, experimento e CI", "task_count": 4, "exit_criteria": "J1 e J2 executadas por SHA, experimento reproduzível e CI verde"},
-      {"milestone_id": "F5", "title": "Product Assurance", "task_count": 8, "exit_criteria": "UAT, E2E, visual, segurança e efetividade registrados no mesmo SHA"},
-      {"milestone_id": "F6", "title": "Homologação e encerramento", "task_count": 4, "exit_criteria": "Aceite do PO por SHA e encerramento registrado"}
+      {"milestone_id": "F0", "title": "Discovery, viabilidade e hipótese da PoC", "task_count": 3, "human_effort_min_h": 11, "human_effort_max_h": 34, "exit_criteria": "Problema validado, viabilidade decidida e critério da PoC aprovado pelo PO, com data"},
+      {"milestone_id": "F1", "title": "Produto e protótipo", "task_count": 2, "human_effort_min_h": 14, "human_effort_max_h": 40, "exit_criteria": "J1 e J2 documentadas e protótipo validado pelo PO"},
+      {"milestone_id": "F2", "title": "Arquitetura e dados", "task_count": 2, "human_effort_min_h": 10, "human_effort_max_h": 28, "exit_criteria": "ADR aprovada e toda fonte de dado com origem declarada"},
+      {"milestone_id": "F3", "title": "Plano do projeto", "task_count": 1, "human_effort_min_h": 4, "human_effort_max_h": 10, "exit_criteria": "TAC, baseline e RAID aprovados pelo PO no Flow"},
+      {"milestone_id": "F4", "title": "Incrementos, experimento e CI", "task_count": 4, "human_effort_min_h": 46, "human_effort_max_h": 128, "exit_criteria": "J1 e J2 executadas por SHA, experimento reproduzível e CI verde"},
+      {"milestone_id": "F5", "title": "Product Assurance", "task_count": 8, "human_effort_min_h": 31, "human_effort_max_h": 92, "exit_criteria": "UAT, E2E, visual, segurança e efetividade registrados no mesmo SHA"},
+      {"milestone_id": "F6", "title": "Homologação e encerramento", "task_count": 3, "human_effort_min_h": 8, "human_effort_max_h": 24, "exit_criteria": "Aceite do PO por SHA e encerramento registrado"}
     ],
     "dor": [
       "Objetivo, critérios de aceite, código da EAP e marco preenchidos",
@@ -65,22 +65,25 @@
   },
   "etapa_10": {
     "baseline": {
-      "version": "v1-proposta",
+      "version": "v1",
       "created_at": "2026-12-16",
-      "total_tasks": 24,
-      "agent_budget_minutes": 5760,
+      "total_tasks": 23,
+      "agent_budget_minutes": 5520,
+      "human_effort_min_h": 124,
+      "human_effort_max_h": 356,
+      "approval_status": "aguardando aprovação do PO em sessão própria",
       "calendar_dates_fixed": false
     },
     "raid": [
       {"id": "R1", "type": "risk", "title": "Decisões do PO demoram e param o projeto, porque várias entregas dependem de aprovação humana", "probability": "alta", "impact": "alto", "mitigation": "Reunir as decisões pendentes num pedido único ao PO e não liberar sucessora antes do registro", "owner": "PO"},
       {"id": "R2", "type": "risk", "title": "Dado fictício é tomado por real, ou a página passa a coletar dado pessoal", "probability": "baixa", "impact": "alto", "mitigation": "Manter o rótulo de demonstração e o teste de zero requisição externa em todo SHA", "owner": "claude (executor)"},
-      {"id": "R3", "type": "risk", "title": "Agente registra aprovação no lugar do PO e o teste do wizard perde validade", "probability": "baixa", "impact": "alto", "mitigation": "Aceitar só decisão gravada em sessão humana; o revisor confere o autor do registro", "owner": "codex (revisor)"},
+      {"id": "R3", "type": "risk", "title": "Agente registra aprovação no lugar do PO e o teste do wizard perde validade", "probability": "alta", "impact": "alto", "mitigation": "Ocorreu em 2026-12-16. Aceitar só decisão gravada em sessão humana; o revisor confere o autor do registro", "owner": "codex (revisor)"},
       {"id": "R4", "type": "risk", "title": "O protótipo já pronto leva a pular discovery e validação", "probability": "media", "impact": "medio", "mitigation": "Tratar o index.html como rascunho até o PO validar a tarefa 3.2", "owner": "chief-petshop (coordenador)"},
-      {"id": "I1", "type": "issue", "title": "O repositório rossisneto/petshop-teste não é encontrado no GitHub, então não há onde fazer push", "impact": "alto", "mitigation": "PO ou coordenador cria o repositório privado ou autoriza o executor a criar", "owner": "PO"},
-      {"id": "I2", "type": "issue", "title": "As tarefas 12.1 e 12.2 pedem alertas, rollback e 30 dias de uso real, mas o projeto não prevê publicação", "impact": "medio", "mitigation": "PO escolhe entre retirar, adaptar ao ambiente local ou incluir publicação no escopo", "owner": "PO"},
+      {"id": "I1", "type": "issue", "title": "Resolvido em 2026-12-16. O repositório rossisneto/petshop-teste não era encontrado no GitHub", "impact": "alto", "mitigation": "Repositório criado; rascunhos mesclados pelo PR #1", "owner": "PO"},
+      {"id": "I2", "type": "issue", "title": "As tarefas 12.1 e 12.2 pedem alertas, rollback e 30 dias de uso real, mas o projeto não prevê publicação", "impact": "medio", "mitigation": "Aguarda o PO. Adaptar a 12.1 para rollback local, retirar a 12.2 e ligar a 1.2 à 12.1", "owner": "chief-petshop (coordenador)"},
       {"id": "I3", "type": "issue", "title": "Nenhuma tarefa depende da 1.1, então o trabalho pode avançar sem plano aprovado", "impact": "medio", "mitigation": "Coordenador decide se a 1.1 vira predecessora das tarefas de F4", "owner": "chief-petshop (coordenador)"},
-      {"id": "A1", "type": "assumption", "title": "Um ambiente local identificado por SHA serve como ambiente de homologação", "mitigation": "PO confirma ao aprovar o TAC; se recusar, rever escopo e baseline", "owner": "PO"},
-      {"id": "D1", "type": "dependency", "title": "O executor recebe 403 no wizard, onde TAC, baseline e RAID são gravados", "mitigation": "Coordenador grava as etapas 2 e 10 a partir deste arquivo, ou libera a escrita ao executor", "owner": "chief-petshop (coordenador)"}
+      {"id": "A1", "type": "assumption", "title": "Um ambiente local identificado por SHA serve como ambiente de homologação", "mitigation": "PO confirma ao aprovar o plano; se recusar, rever escopo e baseline", "owner": "PO"},
+      {"id": "D1", "type": "dependency", "title": "O executor recebe 403 no wizard, onde TAC, baseline e RAID são gravados", "mitigation": "Coordenador regrava as etapas 2 e 10 com esta versão e confere", "owner": "chief-petshop (coordenador)"}
     ]
   }
 }
