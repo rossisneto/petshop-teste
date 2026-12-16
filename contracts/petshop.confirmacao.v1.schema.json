@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "petshop.confirmacao.v1",
+  "title": "Confirmação simulada",
+  "description": "Conteúdo lógico da mensagem final. Sem protocolo nem horário de emissão: confirmar de novo produz o mesmo resultado.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["simulado", "agendamento", "total_brl"],
+  "properties": {
+    "simulado": {"const": true},
+    "agendamento": {"type": "object", "description": "Validado por petshop.agendamento.v1"},
+    "total_brl": {"type": "integer", "minimum": 1, "description": "Reais inteiros; igual ao preço do catálogo para o serviço e o porte"}
+  }
+}

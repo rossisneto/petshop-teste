@@ -1,0 +1,3 @@
+[
+  {"nome": "catálogo mínimo", "dados": {"SERVICOS": [{"id": "banho", "nome": "Banho", "desc": "Exemplo fictício.", "ico": "i-drop", "p": {"P": 45, "M": 60, "G": 80}}], "PORTES": [{"id": "P", "nome": "Pequeno", "dica": "até 10 kg"}, {"id": "M", "nome": "Médio", "dica": "10 a 25 kg"}, {"id": "G", "nome": "Grande", "dica": "acima de 25 kg"}], "HORAS": ["08:00", "13:00"]}}
+]
