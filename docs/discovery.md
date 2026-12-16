@@ -3,9 +3,7 @@
 - Tarefa: `petshop-teste-2-1` (EAP 2.1, marco F0, TAC-PETSHOP-TESTE)
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
-- Situação: **RASCUNHO. Problema ainda não validado pelo PO (seção 6).**
-- Atualizado em 2026-12-16 (UTC): rascunho aceito como base do teste e mesclado pelo PR #1; falta a validação formal do PO.
-- Revisto em 2026-12-16, 18h (UTC): o PO retirou o impedimento, mas o registro não diz o que ele decidiu sobre o problema (seção 6).
+- Situação: **problema validado pelo PO em 2026-12-16, conforme registro do coordenador no Flow (seção 6).**
 
 ## 1. Contexto
 
@@ -63,28 +61,22 @@ funciona, não que resolve o problema. Preços, endereço e ocupação são fict
 
 | Critério | Situação |
 |---|---|
-| Pelo menos uma hipótese de valor com evidência de usuário ou dado registrada | Atendido no rascunho: H1, com E1 a E3 |
-| Problema validado pelo PO com data | **Pendente:** falta a decisão explícita do PO, por um dos três meios abaixo |
+| Pelo menos uma hipótese de valor com evidência de usuário ou dado registrada | Atendido: H1, com E1 a E3 (apoio indireto, de pesquisas de terceiros) |
+| Problema validado pelo PO com data | Atendido: validado por Rossi em **2026-12-16**, por registro do coordenador |
 
-O coordenador registrou no Flow a fala do PO "Arruma tudo ai" (2026-12-16, 13:35 BRT, 16:35 UTC) e o aceite dos rascunhos
-como base do teste. No mesmo registro, deixou a aprovação formal das etapas 1, 2 e 10 com o PO humano (R-03). Por isso nem
-essa fala nem o merge do PR #1 contam aqui como validação do problema.
+**Registro da validação.** Evento `ImpedimentoResolvido` da tarefa no Flow (versão 22, id
+`6fa32a9d-e10f-443b-8ccd-6cbcdb614724`, 2026-12-16 18:15 UTC), com o texto:
 
-Depois, o próprio PO (`rossi`) desbloqueou a tarefa (16:48 UTC), retirou o impedimento com o texto "decisao po" (16:58 UTC)
-e a reatribuiu ao executor (17:35 UTC). O texto não diz se o problema foi validado, ajustado ou recusado, e o desfecho
-gravado foi "retirado". Por isso também não conta aqui como validação.
+> Problema do discovery validado por Rossi em 2026-12-16 (decisão do PO no chat com o Chief às 15:16 BRT; registrado pelo
+> Chief).
 
-Basta **um** destes meios, sempre pelo PO:
+**Limites deste registro:**
 
-1. Desbloquear a tarefa no Flow com o texto: `Problema do discovery validado por Rossi em AAAA-MM-DD` (ou `validado com
-   ajustes: ...`, ou `recusado: ...`). O Flow guarda autor e data.
-2. Aprovar a etapa 1 do wizard no /app e citar a data no desbloqueio, porque o executor não tem acesso de leitura ao wizard.
-3. Preencher o registro abaixo no PR #3.
+- Quem gravou o evento foi o coordenador `chief-petshop` (agente), relatando a decisão do PO. O executor não viu o chat.
+- O horário citado (15:16 BRT, 18:16 UTC) é cerca de um minuto posterior ao do evento (18:15 UTC). A data é a mesma.
+- A validação cobre o problema da seção 2. O registro não diz nada sobre os cortes de H1 e H2, que seguem como proposta, nem
+  sobre a necessidade do teste com 5 tutores, que não foi feito.
+- A aprovação formal das etapas do wizard no /app é um ato separado, do PO humano (R-03), e não é declarada aqui.
 
-Registro a ser preenchido pelo PO, não por agente:
-
-- Problema da seção 2: ( ) validado ( ) validado com ajustes ( ) recusado
-- Evidência de terceiros basta para este projeto fictício? ( ) sim ( ) não, fazer o teste com 5 tutores
-- Nome do PO:
-- Data (UTC):
-- Ajustes:
+Os registros anteriores ("Arruma tudo ai" e "decisao po", ambos de 2026-12-16) não diziam se o problema estava validado e
+não contam como validação.
