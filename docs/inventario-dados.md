@@ -75,10 +75,13 @@ ainda não viu esta versão. A conferência dele pode ocorrer na UAT.
 
 | Verificação | Onde roda | Resultado em 2026-12-16 |
 |---|---|---|
-| `python3 dados/validar_inventario.py` | CI | 7 fontes aceitas |
-| `python3 -m unittest discover -s dados` | CI | 12 de 12 testes, com caso negativo para cada código |
+| `python3 dados/validar_inventario.py` | CI e máquina do executor | 7 fontes aceitas |
+| `python3 -m unittest discover -s dados` | CI e máquina do executor | 12 de 12 testes, com caso negativo para cada código |
 | `python3 prototipo/e2e_rotulos.py dados/evidencias`: rótulos visíveis em 360, 768 e 1440 px | Máquina do executor | [42 de 42](../dados/evidencias/resultado-rotulos.json) |
 | `e2e.py` e `e2e_jornadas.py`, na página alterada | Máquina do executor | 11 de 11 e 29 de 29 |
+
+**CI ainda sem resultado:** em 2026-12-16 o GitHub não iniciou o job, por pagamento recusado ou limite de gasto da conta. Os resultados
+acima são da máquina do executor, onde os mesmos passos do CI passaram em um clone limpo.
 
 Capturas: [360 px](../dados/evidencias/rotulos-360.png) e [1440 px](../dados/evidencias/rotulos-1440.png).
 
