@@ -1,0 +1,34 @@
+{
+  "fonte": "GET /api/projects/petshop-teste/wizard",
+  "wizard_version": 68,
+  "prototype": {
+    "ref": "Chief Team Computer shared/petshop-teste/index.html @ 5d533407d7a6e03199e5ac544409e5152d570c3f (cópia em OCI ~/work/petshop-teste)",
+    "validated_at": "2026-12-16",
+    "validated_by": {
+      "id": "rossi",
+      "kind": "pessoa",
+      "role": "po"
+    },
+    "journeys_covered": [
+      "J1",
+      "J2"
+    ]
+  },
+  "etapa_7": {
+    "n": 7,
+    "titulo": "Product design e prototipação",
+    "status": "aprovada",
+    "approved_by": {
+      "id": "rossi",
+      "kind": "pessoa",
+      "role": "po"
+    },
+    "approved_at": "2026-12-16",
+    "requires_human_po": true,
+    "artifacts": {
+      "e2e": "e2e.py 11/11 PASS (J1.1-3, J2.A1, J2.A2, RNF-1..3), evidencias/ desktop.png, agendamento.png, mobile.png",
+      "prototipo": "Chief Team Computer shared/petshop-teste/index.html @ 5d533407d7a6e03199e5ac544409e5152d570c3f (cópia em OCI ~/work/petshop-teste)"
+    },
+    "notes": "aprov po"
+  }
+}
