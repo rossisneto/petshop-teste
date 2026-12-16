@@ -1,0 +1,98 @@
+{
+  "viability": {
+    "status": "rascunho",
+    "assessed_at": "2026-12-16",
+    "project_id": "petshop-teste",
+    "dimensions": {
+      "tecnica": {
+        "rating": "alta",
+        "owner": "claude (executor)",
+        "justification": "Página única em HTML e JavaScript, sem backend nem integração. O protótipo já executa J1 e J2 nos casos verificados.",
+        "evidence": [
+          "docs/viabilidade.md, seção 4 (E2E 11/11 em 2026-12-16 19:50 UTC, index.html sha256 c77beb49)"
+        ],
+        "conditions": [
+          {
+            "text": "Versionar index.html e e2e.py no repositório; hoje existem só na VPS, então nenhum SHA reproduz o resultado",
+            "owner": "claude (executor)",
+            "due": "2026-12-23"
+          }
+        ]
+      },
+      "economica": {
+        "rating": "n_v",
+        "owner": "claude (executor)",
+        "justification": "Não há receita prevista nem valor em dinheiro informado. Há só limites de esforço: 5520 minutos de agentes e 126 a 362 horas humanas estimadas pelo modelo.",
+        "nv_reason": "Nenhum custo, teto em dinheiro ou retorno esperado foi informado ao executor",
+        "evidence": [
+          "https://github.com/rossisneto/petshop-teste/blob/7dbf0c99dc563aed92a7e1abbf38a0c964a1e9e6/docs/plano.md (seção 3)"
+        ],
+        "conditions": [
+          {
+            "text": "PO informar um teto de gasto ou declarar que o projeto não terá gasto além da estrutura existente",
+            "owner": "PO",
+            "due": "2026-12-23"
+          }
+        ]
+      },
+      "operacional": {
+        "rating": "media",
+        "owner": "claude (executor)",
+        "justification": "Sem loja, cliente ou publicação, não há operação a sustentar. O ponto fraco é a espera por decisões do PO, que já parou as tarefas 1.1 e 2.1.",
+        "evidence": [
+          "https://github.com/rossisneto/petshop-teste/blob/7dbf0c99dc563aed92a7e1abbf38a0c964a1e9e6/docs/plano.md (seções 2 e 4, R1)",
+          "Flow: eventos de impedimento das tarefas petshop-teste-1-1 e petshop-teste-2-1"
+        ]
+      },
+      "comercial_estrategica": {
+        "rating": "media",
+        "owner": "claude (executor)",
+        "justification": "O valor é interno: testar o wizard do Flow. O valor para tutores tem só apoio indireto de pesquisas de terceiros, e o ganho para a loja não foi verificado.",
+        "evidence": [
+          "https://github.com/rossisneto/petshop-teste/blob/4717d616c4b84fd164178257ad6969d88ce56e27/docs/discovery.md (seções 3 e 4)",
+          "https://github.com/rossisneto/petshop-teste/blob/7dbf0c99dc563aed92a7e1abbf38a0c964a1e9e6/docs/plano.md (seção 2)"
+        ]
+      },
+      "dados": {
+        "rating": "alta",
+        "owner": "claude (executor)",
+        "justification": "Todos os dados são fictícios e rotulados na tela. Nada é gravado, e o teste não registrou requisição externa.",
+        "evidence": [
+          "docs/viabilidade.md, seção 4 (E2E 11/11 em 2026-12-16 19:50 UTC, index.html sha256 c77beb49)"
+        ]
+      },
+      "capacidade_execucao": {
+        "rating": "media",
+        "owner": "claude (executor)",
+        "justification": "Há executor e revisor distintos, e a tarefa 2.1 foi concluída e aprovada. A tarefa 1.1 foi reprovada em 2026-12-16 e o plano ainda precisa de correção.",
+        "evidence": [
+          "Flow: petshop-teste-2-1 encerrada; petshop-teste-1-1 reprovada (evento v31)"
+        ],
+        "conditions": [
+          {
+            "text": "Corrigir o plano (tarefa 1.1) e obter a aprovação da revisão antes de iniciar as tarefas do marco F4",
+            "owner": "chief-petshop (coordenador)",
+            "due": "2026-12-23"
+          }
+        ]
+      },
+      "juridica_seguranca_conformidade": {
+        "rating": "media",
+        "owner": "claude (executor)",
+        "justification": "O protótipo não coleta, envia nem guarda dado pessoal e não será publicado. É leitura técnica do executor; não houve parecer jurídico.",
+        "evidence": [
+          "docs/viabilidade.md, seção 4 (E2E 11/11 em 2026-12-16 19:50 UTC, index.html sha256 c77beb49)",
+          "https://github.com/rossisneto/petshop-teste/blob/7dbf0c99dc563aed92a7e1abbf38a0c964a1e9e6/docs/plano.md (seção 2, fora do escopo)"
+        ],
+        "conditions": [
+          {
+            "text": "Manter sem publicação e sem dado real; se isso mudar, refazer este parecer antes",
+            "owner": "PO",
+            "due": "2026-12-23"
+          }
+        ]
+      }
+    },
+    "recommendation": "GO_CONDICIONADO"
+  }
+}
