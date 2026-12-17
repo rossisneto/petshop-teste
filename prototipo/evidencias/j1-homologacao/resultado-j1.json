@@ -1,0 +1,31 @@
+{
+  "jornada": "J1",
+  "sha": "de5510569b1bc4e7012696178beeb3f416c0d26e",
+  "ambiente": "local 127.0.0.1, Chromium Playwright (premissa A1)",
+  "executado_em_utc": "2026-12-17T23:55:08Z",
+  "relogio_simulado_utc": "2026-12-16T15:00:00Z",
+  "fuso_navegador": "America/Sao_Paulo",
+  "index_html_sha256": "dfde90d9543036cccb874ccd45c04fb128d147aa8aefb64daef3ab3d1fe6dfa6",
+  "aprovadas": 18,
+  "total": 18,
+  "verificacoes": {
+    "J1.1 petshop, rótulo de demonstração e vitrine com 4 serviços": true,
+    "J1.2 cada serviço com descrição, 3 preços em R$ e rótulo fictício": true,
+    "J1.2 preços batem com o catálogo (Banho e tosa M = R$ 115,00)": true,
+    "J1.3 endereço, telefone, WhatsApp, horário e rótulo fictício": true,
+    "J1.D3 celular 360 px: menu oculto e atalho de contato visível": true,
+    "J1.D3 atalho leva ao contato": true,
+    "J1.D3 sem rolagem horizontal em 360 px": true,
+    "J1.D3 atalho some no desktop (menu cobre)": true,
+    "J1.N recusa catálogo ausente (null): erro explícito, sem cards nem preços": true,
+    "J1.N recusa catálogo vazio: erro explícito, sem cards nem preços": true,
+    "J1.N recusa preço ausente: erro explícito, sem cards nem preços": true,
+    "J1.N recusa preço não numérico: erro explícito, sem cards nem preços": true,
+    "J1.N recusa preço zero: erro explícito, sem cards nem preços": true,
+    "J1.N recusa nome vazio: erro explícito, sem cards nem preços": true,
+    "J1.N controle: catálogo original pela mesma rota mostra 4 serviços": true,
+    "Nenhuma requisição além da própria página": true,
+    "Nenhum erro de JavaScript": true,
+    "index.html sem mudança não commitada (SHA identifica o testado)": true
+  }
+}
