@@ -1,0 +1,9 @@
+[
+  {"nome": "sem a marca de simulado", "erros": ["E-ESTRUTURA"], "contexto": {"hoje_local": "2026-12-16", "horarios_ocupados": ["09:00", "14:00"]}, "dados": {"agendamento": {"servico": "banho-tosa", "porte": "M", "pet": "Paçoca", "data": "2026-12-18", "hora": "10:00"}, "total_brl": 115}},
+  {"nome": "apresentada como real", "erros": ["E-ESTRUTURA"], "contexto": {"hoje_local": "2026-12-16", "horarios_ocupados": ["09:00", "14:00"]}, "dados": {"simulado": false, "agendamento": {"servico": "banho-tosa", "porte": "M", "pet": "Paçoca", "data": "2026-12-18", "hora": "10:00"}, "total_brl": 115}},
+  {"nome": "sem total", "erros": ["E-ESTRUTURA"], "contexto": {"hoje_local": "2026-12-16", "horarios_ocupados": ["09:00", "14:00"]}, "dados": {"simulado": true, "agendamento": {"servico": "banho-tosa", "porte": "M", "pet": "Paçoca", "data": "2026-12-18", "hora": "10:00"}}},
+  {"nome": "com protocolo, que sugere reserva real", "erros": ["E-ESTRUTURA"], "contexto": {"hoje_local": "2026-12-16", "horarios_ocupados": ["09:00", "14:00"]}, "dados": {"simulado": true, "agendamento": {"servico": "banho-tosa", "porte": "M", "pet": "Paçoca", "data": "2026-12-18", "hora": "10:00"}, "total_brl": 115, "protocolo": "000123"}},
+  {"nome": "agendamento incompleto", "erros": ["E-AGENDAMENTO"], "contexto": {"hoje_local": "2026-12-16", "horarios_ocupados": ["09:00", "14:00"]}, "dados": {"simulado": true, "agendamento": {"servico": "banho"}, "total_brl": 115}},
+  {"nome": "total diferente do catálogo", "erros": ["E-TOTAL"], "contexto": {"hoje_local": "2026-12-16", "horarios_ocupados": ["09:00", "14:00"]}, "dados": {"simulado": true, "agendamento": {"servico": "banho-tosa", "porte": "M", "pet": "Paçoca", "data": "2026-12-18", "hora": "10:00"}, "total_brl": 90}},
+  {"nome": "sem contexto", "erros": ["E-CONTEXTO"], "dados": {"simulado": true, "agendamento": {"servico": "banho-tosa", "porte": "M", "pet": "Paçoca", "data": "2026-12-18", "hora": "10:00"}, "total_brl": 115}}
+]

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "petshop.catalogo.v1",
+  "title": "Catálogo fictício do petshop",
+  "description": "Forma das constantes SERVICOS, PORTES e HORAS do index.html. Todo valor é sintético.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["SERVICOS", "PORTES", "HORAS"],
+  "properties": {
+    "SERVICOS": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "desc", "ico", "p"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z]+(-[a-z]+)*$"},
+          "nome": {"type": "string", "minLength": 1},
+          "desc": {"type": "string", "minLength": 1},
+          "ico": {"type": "string", "pattern": "^i-[a-z]+$", "description": "id do símbolo no sprite SVG da página"},
+          "p": {
+            "type": "object",
+            "description": "Preço por porte, em reais inteiros (BRL), não em centavos",
+            "additionalProperties": false,
+            "required": ["P", "M", "G"],
+            "properties": {
+              "P": {"type": "integer", "minimum": 1},
+              "M": {"type": "integer", "minimum": 1},
+              "G": {"type": "integer", "minimum": 1}
+            }
+          }
+        }
+      }
+    },
+    "PORTES": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "dica"],
+        "properties": {
+          "id": {"enum": ["P", "M", "G"]},
+          "nome": {"type": "string", "minLength": 1},
+          "dica": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "HORAS": {
+      "type": "array",
+      "description": "Horários de início, HH:MM em 24 h, no fuso local do navegador",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"}
+    }
+  }
+}
