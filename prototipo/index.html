@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Petshop Teste — banho e tosa (demonstração)</title>
+<style>
+/* Tokens do DNA Nexx (site/tokens.css do nexx-flow, R4): urucum só para marca e ação primária. */
+:root{
+  --nx-urucum:oklch(0.64 0.19 38);--nx-urucum-forte:oklch(0.50 0.18 36);--nx-tinta:oklch(0.21 0.02 58);
+  --bg:oklch(0.975 0.009 82);--bg-sunken:oklch(0.952 0.011 80);--surface:oklch(0.993 0.004 85);--surface-raised:oklch(1 0 0);
+  --surface-inverse:oklch(0.215 0.016 58);--text-inverse:oklch(0.95 0.012 80);--text-inverse-muted:oklch(0.80 0.018 72);
+  --border:oklch(0.885 0.013 75);--border-strong:oklch(0.70 0.02 68);
+  --text:oklch(0.21 0.02 58);--text-muted:oklch(0.42 0.02 62);--text-subtle:oklch(0.52 0.018 65);
+  --success:oklch(0.47 0.09 165);--success-soft:oklch(0.94 0.03 165);
+  --warning-text:oklch(0.48 0.10 75);--warning-soft:oklch(0.95 0.05 88);
+  --danger:oklch(0.46 0.16 14);--danger-soft:oklch(0.94 0.03 14);
+  --focus:oklch(0.50 0.18 36);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:14px;--r-sm:9px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.6 var(--font)}
+a{color:var(--nx-urucum-forte)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:var(--warning-soft);color:var(--text);border-bottom:1px solid var(--border);font-size:.875rem}
+.demo .wrap{display:flex;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px}
+.demo svg{flex:none;color:var(--warning-text)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text);font-size:1.15rem}
+.brand svg{color:var(--nx-urucum)}
+nav.links{display:flex;gap:22px}
+nav.links a{color:var(--text-muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:700 .95rem var(--font);cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--nx-urucum-forte);color:#fff}
+.btn-primary:hover{background:oklch(0.45 0.17 36)}
+.btn-ghost{background:transparent;border-color:var(--border-strong);color:var(--text)}
+.btn-ghost:hover{background:var(--bg-sunken)}
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.eyebrow{font:600 .75rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle)}
+h1{font-size:clamp(2.2rem,1.5rem + 3vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:.3em 0 .35em}
+h1 em{font-style:normal;color:var(--nx-urucum-forte)}
+.lede{font-size:1.2rem;color:var(--text-muted);max-width:52ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{background:var(--surface-inverse);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;color:var(--text-inverse)}
+.fio{height:1px;background:var(--border-strong);border:0;margin:0}
+section{padding:64px 0}
+h2{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.25rem);letter-spacing:-.02em;line-height:1.1;margin:.2em 0 .5em}
+.sub{color:var(--text-muted);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--bg-sunken);display:grid;place-items:center;color:var(--nx-urucum-forte)}
+.card h3{margin:0;font-size:1.15rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--text-muted);font-size:.95rem}
+.prices{list-style:none;margin:auto 0 0;padding:12px 0 0;border-top:1px dashed var(--border);font-size:.92rem}
+.prices li{display:flex;justify-content:space-between;padding:2px 0}
+.prices b{font-variant-numeric:tabular-nums}
+.tag{font:600 .7rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warning-text)}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact .card{flex-direction:row;align-items:flex-start}
+.contact .card div{display:flex;flex-direction:column;gap:2px}
+.contact small{color:var(--text-subtle)}
+.band{background:var(--surface-inverse);color:var(--text-inverse)}
+.band .sub{color:var(--text-inverse-muted)}
+/* Agendamento */
+.book{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+form.panel,.summary{background:var(--surface-raised);color:var(--text);border-radius:20px;padding:26px;border:1px solid var(--border)}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:800;font-size:1.05rem;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+legend .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--nx-tinta);color:var(--text-inverse);font-size:.8rem}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;cursor:pointer;min-height:44px}
+.opt span small{color:var(--text-muted)}
+.opt input:checked + span{border-color:var(--nx-urucum-forte);background:color-mix(in oklch,var(--nx-urucum) 8%,var(--surface-raised))}
+.opt input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+input[type=text],input[type=date]{min-height:44px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);padding:0 12px;font:inherit;background:var(--surface);color:var(--text)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots .opt span{min-width:76px;align-items:center;padding:10px}
+.slots .opt input:disabled + span{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.err{color:var(--danger);font-size:.875rem;font-weight:600;min-height:1.2em;margin:6px 0 0}
+.invalid{border-color:var(--danger)!important;background:var(--danger-soft)}
+.summary{position:sticky;top:84px}
+.summary h3{margin:0 0 12px}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.95rem}
+.summary dt{color:var(--text-muted)}
+.summary dd{margin:0;font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:14px;padding-top:12px;font-weight:800;font-size:1.2rem}
+.note{font-size:.82rem;color:var(--text-muted);margin:12px 0 0}
+.ok{display:none;background:var(--success-soft);border:1px solid var(--success);border-radius:var(--r);padding:20px;margin-top:16px}
+.ok.show{display:block}
+.ok h3{margin:0 0 6px;color:var(--success);display:flex;gap:8px;align-items:center}
+footer{padding:32px 0;color:var(--text-muted);font-size:.875rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.book{grid-template-columns:minmax(0,1fr)}.summary{position:static}}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero-art{display:none}nav.links{display:none}.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr}form.panel,.summary{padding:18px}input[type=date]{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="10" rx="2.1" ry="2.7"/><ellipse cx="10" cy="6.2" rx="2.1" ry="2.8"/><ellipse cx="14.5" cy="6.2" rx="2.1" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.1" ry="2.7"/><path d="M12.2 11.2c-2.8 0-6 3.6-6 6.3 0 1.7 1.2 2.6 2.7 2.6 1.3 0 2.1-.7 3.3-.7s2 .7 3.3.7c1.5 0 2.7-.9 2.7-2.6 0-2.7-3.2-6.3-6-6.3z"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></g></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div class="demo" role="note"><div class="wrap">
+  <svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg>
+  <span><b>Demonstração.</b> Petshop fictício: nomes, preços, endereço e telefones são exemplos. Nenhum dado é enviado ou gravado.</span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><svg width="28" height="28" aria-hidden="true"><use href="#i-paw"/></svg>Petshop Teste</a>
+  <nav class="links" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-primary" href="#agendar">Agendar</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Banho e tosa · cães e gatos</div>
+    <h1>Seu pet limpinho, <em>sem fila e sem ligação.</em></h1>
+    <p class="lede">Veja serviços e preços por porte e escolha o melhor horário para o banho e tosa em menos de um minuto.</p>
+    <div class="cta"><a class="btn btn-primary" href="#agendar">Agendar banho e tosa</a><a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 200 200" width="70%">
+      <circle cx="100" cy="100" r="86" fill="none" stroke="oklch(0.64 0.19 38)" stroke-width="2" stroke-dasharray="4 8"/>
+      <use href="#i-paw" x="52" y="52" width="96" height="96" style="color:oklch(0.64 0.19 38)"/>
+      <use href="#i-sparkle" x="138" y="36" width="28" height="28" style="color:oklch(0.95 0.012 80)"/>
+      <use href="#i-drop" x="34" y="132" width="26" height="26" style="color:oklch(0.80 0.018 72)"/>
+    </svg>
+  </div>
+</div></section>
+<hr class="fio">
+
+<section id="servicos"><div class="wrap">
+  <div class="eyebrow">Serviços</div>
+  <h2>O que fazemos pelo seu pet</h2>
+  <p class="sub">Preços por porte. <span class="tag">valores fictícios</span></p>
+  <div class="grid" id="lista-servicos"></div>
+</div></section>
+
+<section id="agendar" class="band"><div class="wrap">
+  <div class="eyebrow" style="color:var(--text-inverse-muted)">Agendamento</div>
+  <h2>Agende banho e tosa</h2>
+  <p class="sub">Quatro passos. Nada é enviado: no fim você vê a confirmação simulada.</p>
+  <div class="book">
+    <form class="panel" id="form" novalidate aria-describedby="form-err">
+      <fieldset id="fs-servico"><legend><span class="n">1</span>Serviço</legend><div class="opts" id="opt-servico"></div><p class="err" id="e-servico"></p></fieldset>
+      <fieldset id="fs-porte"><legend><span class="n">2</span>Porte do pet</legend><div class="opts three" id="opt-porte"></div><p class="err" id="e-porte"></p></fieldset>
+      <fieldset><legend><span class="n">3</span>Seu pet</legend>
+        <label class="f" for="pet">Nome do pet<input type="text" id="pet" name="pet" autocomplete="off" maxlength="40" placeholder="Ex.: Paçoca"></label><p class="err" id="e-pet"></p>
+      </fieldset>
+      <fieldset id="fs-quando"><legend><span class="n">4</span>Data e horário</legend>
+        <label class="f" for="data">Data<input type="date" id="data" name="data"></label><p class="err" id="e-data"></p>
+        <div class="slots" id="slots" role="group" aria-label="Horários" style="margin-top:12px"></div><p class="err" id="e-hora"></p>
+      </fieldset>
+      <button class="btn btn-primary" type="submit" style="width:100%">Confirmar agendamento</button>
+      <div class="ok" id="ok" role="status" tabindex="-1">
+        <h3><svg width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>Agendamento simulado</h3>
+        <p id="ok-txt" style="margin:0"></p>
+        <p class="note">Demonstração: nenhum dado foi enviado ou gravado.</p>
+      </div>
+    </form>
+    <aside class="summary" aria-live="polite">
+      <h3>Resumo</h3>
+      <dl><dt>Serviço</dt><dd id="r-servico">—</dd><dt>Porte</dt><dd id="r-porte">—</dd><dt>Pet</dt><dd id="r-pet">—</dd><dt>Quando</dt><dd id="r-quando">—</dd></dl>
+      <div class="total"><span>Total</span><span id="r-total">—</span></div>
+      <p class="note">Pagamento no local. Valores fictícios.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <div class="eyebrow">Contato</div>
+  <h2>Fale com a gente</h2>
+  <p class="sub">Dados de exemplo. <span class="tag">fictício</span></p>
+  <div class="contact">
+    <div class="card"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg></span><div><b>Endereço</b><span>Rua das Patinhas, 123 — Centro</span><small>Cidade Exemplo · SP</small></div></div>
+    <div class="card"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Telefone e WhatsApp</b><span>(11) 0000-0000</span><small><svg width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><use href="#i-chat"/></svg> (11) 90000-0000</small></div></div>
+    <div class="card"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg></span><div><b>Horário</b><span>Seg a sex, 8h às 18h</span><small>Sábado, 8h às 13h</small></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Petshop Teste — projeto fictício de demonstração (Flow · petshop-teste).</span><span>Visual DNA Nexx</span></div></footer>
+
+<script>
+const SERVICOS=[
+  {id:"banho",nome:"Banho",desc:"Shampoo neutro, secagem e perfume suave.",ico:"i-drop",p:{P:45,M:60,G:80}},
+  {id:"tosa",nome:"Tosa",desc:"Tosa higiênica ou na tesoura, conforme a raça.",ico:"i-scissors",p:{P:55,M:70,G:95}},
+  {id:"banho-tosa",nome:"Banho e tosa",desc:"O combo completo, com corte de unhas.",ico:"i-paw",p:{P:90,M:115,G:150}},
+  {id:"hidratacao",nome:"Hidratação",desc:"Máscara para pelos ressecados, com banho.",ico:"i-sparkle",p:{P:70,M:85,G:110}}];
+const PORTES=[{id:"P",nome:"Pequeno",dica:"até 10 kg"},{id:"M",nome:"Médio",dica:"10 a 25 kg"},{id:"G",nome:"Grande",dica:"acima de 25 kg"}];
+const HORAS=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=id=>document.getElementById(id);
+$("lista-servicos").innerHTML=SERVICOS.map(s=>`<article class="card"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#${s.ico}"/></svg></span><h3>${s.nome}</h3><p>${s.desc}</p><ul class="prices">${PORTES.map(p=>`<li><span>${p.nome}</span><b>${brl(s.p[p.id])}</b></li>`).join("")}</ul></article>`).join("");
+$("opt-servico").innerHTML=SERVICOS.map(s=>`<label class="opt"><input type="radio" name="servico" value="${s.id}"><span><b>${s.nome}</b><small>a partir de ${brl(s.p.P)}</small></span></label>`).join("");
+$("opt-porte").innerHTML=PORTES.map(p=>`<label class="opt"><input type="radio" name="porte" value="${p.id}"><span><b>${p.nome}</b><small>${p.dica}</small></span></label>`).join("");
+const hoje=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const amanha=new Date(hoje);amanha.setDate(hoje.getDate()+1);
+const max=new Date(hoje);max.setDate(hoje.getDate()+60);
+$("data").min=iso(amanha);$("data").max=iso(max);
+// Ocupação fictícia determinística por data (simula horários indisponíveis)
+function ocupados(d){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%997;return HORAS.filter((_,i)=>(h+i*7)%4===0)}
+function domingo(d){return new Date(d+"T12:00:00").getDay()===0}
+function sabado(d){return new Date(d+"T12:00:00").getDay()===6}
+function renderSlots(){
+  const d=$("data").value;const box=$("slots");
+  if(!d){box.innerHTML='<span class="note" style="margin:0">Escolha uma data para ver os horários.</span>';return}
+  if(domingo(d)){box.innerHTML='<span class="note" style="margin:0">Fechado aos domingos. Escolha outra data.</span>';return}
+  const occ=ocupados(d);const hs=sabado(d)?HORAS.filter(h=>h<"13:00"):HORAS;
+  box.innerHTML=hs.map(h=>`<label class="opt"><input type="radio" name="hora" value="${h}" ${occ.includes(h)?"disabled":""}><span>${h}${occ.includes(h)?'<small>ocupado</small>':''}</span></label>`).join("");
+}
+function val(n){const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:""}
+function fmtData(d){return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"})}
+function resumo(){
+  const s=SERVICOS.find(x=>x.id===val("servico")),p=PORTES.find(x=>x.id===val("porte")),d=$("data").value,h=val("hora");
+  $("r-servico").textContent=s?s.nome:"—";$("r-porte").textContent=p?p.nome:"—";
+  $("r-pet").textContent=$("pet").value.trim()||"—";
+  $("r-quando").textContent=d&&h?`${fmtData(d)}, ${h}`:(d?fmtData(d):"—");
+  $("r-total").textContent=s&&p?brl(s.p[p.id]):"—";
+}
+function erro(id,msg,el){$(id).textContent=msg;if(el)el.classList.toggle("invalid",!!msg)}
+function validar(){
+  let ok=true,first=null;const mark=(c,id,msg,el,f)=>{erro(id,c?"":msg,el);if(!c){ok=false;first=first||f}};
+  mark(val("servico"),"e-servico","Escolha um serviço.",null,document.querySelector("input[name=servico]"));
+  mark(val("porte"),"e-porte","Escolha o porte do pet.",null,document.querySelector("input[name=porte]"));
+  mark($("pet").value.trim().length>=2,"e-pet","Informe o nome do pet (mínimo 2 letras).",$("pet"),$("pet"));
+  const d=$("data").value;const dOk=d&&d>=$("data").min&&d<=$("data").max&&!domingo(d);
+  mark(dOk,"e-data",!d?"Escolha uma data.":domingo(d)?"Fechado aos domingos.":"Escolha uma data entre amanhã e os próximos 60 dias.",$("data"),$("data"));
+  mark(!dOk||val("hora"),"e-hora","Escolha um horário disponível.",null,document.querySelector("input[name=hora]:not(:disabled)"));
+  if(first)first.focus();return ok;
+}
+$("form").addEventListener("change",e=>{if(e.target.id==="data"){renderSlots()}resumo();$("ok").classList.remove("show")});
+$("pet").addEventListener("input",resumo);
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();if(!validar())return;
+  const s=SERVICOS.find(x=>x.id===val("servico")),p=PORTES.find(x=>x.id===val("porte"));
+  $("ok-txt").textContent=`${s.nome} para ${$("pet").value.trim()} (porte ${p.nome.toLowerCase()}) em ${fmtData($("data").value)}, às ${val("hora")}. Total ${brl(s.p[p.id])}, pago no local.`;
+  $("ok").classList.add("show");$("ok").focus();
+});
+renderSlots();
+</script>
+</body>
+</html>
