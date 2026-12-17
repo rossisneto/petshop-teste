@@ -1,0 +1,89 @@
+{
+  "schema": "petshop.inventario.v1",
+  "project_id": "petshop-teste",
+  "conferido_em_utc": "2026-12-16",
+  "fontes": [
+    {
+      "id": "F1",
+      "nome": "Serviços, descrições, portes e preços",
+      "origem": "sintetica",
+      "fonte": "Constantes SERVICOS e PORTES em prototipo/index.html; valores em reais inteiros (BRL)",
+      "simbolos": ["SERVICOS", "PORTES"],
+      "dono": "chief-petshop",
+      "autorizacao": {"situacao": "autorizada", "por": "rossi (PO)", "em": "2026-12-16", "base": "Viabilidade GO (wizard, etapa 4): somente dados fictícios rotulados"},
+      "rotulos": [
+        {"local": "servicos", "texto": "serviços e valores fictícios"},
+        {"local": "agendar", "texto": "serviços, preços e horários fictícios"},
+        {"local": "painel-resumo", "texto": "Valores fictícios."},
+        {"local": "ok", "texto": "serviço, valor e horário fictícios"}
+      ]
+    },
+    {
+      "id": "F2",
+      "nome": "Nome da loja, endereço, telefone, WhatsApp e horário de funcionamento",
+      "origem": "sintetica",
+      "fonte": "Texto fixo da seção contato, do cabeçalho e do rodapé em prototipo/index.html",
+      "simbolos": [],
+      "dono": "chief-petshop",
+      "autorizacao": {"situacao": "autorizada", "por": "rossi (PO)", "em": "2026-12-16", "base": "Viabilidade GO (wizard, etapa 4): somente dados fictícios rotulados"},
+      "rotulos": [
+        {"local": "aviso-demo", "texto": "nomes, serviços, preços, horários, endereço e telefones são exemplos"},
+        {"local": "contato", "texto": "Dados de exemplo. fictício"}
+      ]
+    },
+    {
+      "id": "F3",
+      "nome": "Grade de horários do agendamento",
+      "origem": "sintetica",
+      "fonte": "Constante HORAS e regras domingo() e sabado() em prototipo/index.html; hora local do navegador",
+      "simbolos": ["HORAS"],
+      "dono": "chief-petshop",
+      "autorizacao": {"situacao": "autorizada", "por": "rossi (PO)", "em": "2026-12-16", "base": "Viabilidade GO (wizard, etapa 4): somente dados fictícios rotulados"},
+      "rotulos": [
+        {"local": "agendar", "texto": "serviços, preços e horários fictícios"},
+        {"local": "rotulo-ocupacao", "texto": "Horários e ocupação simulados"},
+        {"local": "ok", "texto": "serviço, valor e horário fictícios"}
+      ]
+    },
+    {
+      "id": "F4",
+      "nome": "Horários ocupados",
+      "origem": "sintetica",
+      "fonte": "Função ocupados(data) em prototipo/index.html: cálculo determinístico, sem agenda por trás",
+      "simbolos": ["ocupados"],
+      "dono": "chief-petshop",
+      "autorizacao": {"situacao": "autorizada", "por": "rossi (PO)", "em": "2026-12-16", "base": "Viabilidade GO (wizard, etapa 4): somente dados fictícios rotulados"},
+      "rotulos": [{"local": "rotulo-ocupacao", "texto": "Horários e ocupação simulados"}]
+    },
+    {
+      "id": "F5",
+      "nome": "Tempo para agendar (\"menos de um minuto\")",
+      "origem": "nv",
+      "fonte": "Texto do topo da página; hipótese H3 de docs/discovery.md, sem medição",
+      "simbolos": [],
+      "dono": "chief-petshop",
+      "autorizacao": {"situacao": "nv", "motivo": "Nenhum registro autoriza usar o número como fato; só pode aparecer com o rótulo de não medido"},
+      "rotulos": [{"local": "inicio", "texto": "tempo estimado, ainda não medido"}]
+    },
+    {
+      "id": "F6",
+      "nome": "Escolhas e nome do pet digitados no formulário",
+      "origem": "real",
+      "fonte": "Digitação da pessoa em #form; fica só na memória da página e some ao recarregar",
+      "simbolos": [],
+      "dono": "Pessoa que preenche o formulário",
+      "autorizacao": {"situacao": "autorizada", "por": "rossi (PO)", "em": "2026-12-16", "base": "RF-3 e RF-4 (wizard, etapa 5): usar na tela, sem enviar nem gravar"},
+      "rotulos": []
+    },
+    {
+      "id": "F7",
+      "nome": "Data de hoje e limites do campo de data",
+      "origem": "real",
+      "fonte": "Relógio e fuso do navegador (new Date()); dia local, não UTC",
+      "simbolos": [],
+      "dono": "Pessoa que usa o navegador",
+      "autorizacao": {"situacao": "autorizada", "por": "rossi (PO)", "em": "2026-12-16", "base": "RF-3 (wizard, etapa 5): escolha de data no agendamento; leitura local, sem enviar"},
+      "rotulos": []
+    }
+  ]
+}
