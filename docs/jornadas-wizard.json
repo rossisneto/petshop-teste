@@ -1,0 +1,180 @@
+{
+  "origem": {
+    "fonte": "GET /api/projects/petshop-teste/wizard, campo plan.product",
+    "wizard_version": 68,
+    "lido_em": "2026-12-16",
+    "etapa_6": {
+      "status": "aprovada",
+      "approved_by": {
+        "id": "rossi",
+        "kind": "pessoa",
+        "role": "po"
+      },
+      "approved_at": "2026-12-16"
+    }
+  },
+  "personas": [
+    {
+      "id": "P1",
+      "name": "Ana, tutora de cão de porte médio",
+      "goals": [
+        "Saber serviços e preços",
+        "Agendar banho e tosa rápido"
+      ],
+      "pains": [
+        "Ter que ligar no horário comercial"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "J1",
+      "steps": [
+        {
+          "id": "J1.1",
+          "action": "Abrir a página",
+          "expected": "Vê o petshop, o rótulo de demonstração e a vitrine"
+        },
+        {
+          "id": "J1.2",
+          "action": "Consultar serviços e preços por porte",
+          "expected": "Cada serviço mostra descrição e preço fictício"
+        },
+        {
+          "id": "J1.3",
+          "action": "Ir à seção de contato",
+          "expected": "Vê endereço, telefone, WhatsApp e horário"
+        }
+      ],
+      "title": "Conhecer serviços e contatar o petshop",
+      "persona": "P1",
+      "essential": true,
+      "acceptance_scenarios": [
+        {
+          "id": "J1.A1",
+          "then": "vê os 4 serviços com preço e os dados de contato, tudo rotulado como fictício",
+          "when": "a tutora navega até serviços e contato",
+          "given": "a página aberta no preview"
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "steps": [
+        {
+          "id": "J2.1",
+          "action": "Clicar em Agendar",
+          "expected": "Abre a tela de agendamento"
+        },
+        {
+          "id": "J2.2",
+          "action": "Escolher serviço, porte, nome do pet, data e horário",
+          "expected": "Só datas futuras e horários disponíveis são selecionáveis"
+        },
+        {
+          "id": "J2.3",
+          "action": "Confirmar",
+          "expected": "Vê resumo e confirmação simulada, sem envio de dados"
+        }
+      ],
+      "title": "Agendar banho e tosa",
+      "persona": "P1",
+      "essential": true,
+      "acceptance_scenarios": [
+        {
+          "id": "J2.A1",
+          "then": "vê o resumo correto e a mensagem de agendamento simulado",
+          "when": "a tutora preenche todos os campos e confirma",
+          "given": "a tela de agendamento"
+        },
+        {
+          "id": "J2.A2",
+          "then": "vê o erro no campo e não avança",
+          "when": "confirma com campo obrigatório vazio",
+          "given": "a tela de agendamento"
+        }
+      ]
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-1",
+      "actor": "P1",
+      "title": "Consultar serviços e contato",
+      "journey": "J1",
+      "requirements": [
+        "RF-1",
+        "RF-2"
+      ]
+    },
+    {
+      "id": "UC-2",
+      "actor": "P1",
+      "title": "Agendar banho e tosa (simulado)",
+      "journey": "J2",
+      "requirements": [
+        "RF-3",
+        "RF-4"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-1",
+      "kind": "funcional",
+      "text": "Exibir vitrine com serviços banho, tosa, banho e tosa e hidratação, com preço fictício por porte",
+      "priority": "must",
+      "traces_to": [
+        "J1"
+      ]
+    },
+    {
+      "id": "RF-2",
+      "kind": "funcional",
+      "text": "Exibir contato com endereço, telefone, WhatsApp e horário de funcionamento fictícios",
+      "priority": "must",
+      "traces_to": [
+        "J1"
+      ]
+    },
+    {
+      "id": "RF-3",
+      "kind": "funcional",
+      "text": "Tela de agendamento com escolha de serviço, porte do pet, nome do pet, data e horário disponíveis",
+      "priority": "must",
+      "traces_to": [
+        "J2"
+      ]
+    },
+    {
+      "id": "RF-4",
+      "kind": "funcional",
+      "text": "Validar campos obrigatórios e mostrar resumo e confirmação simulada, sem enviar nem gravar dados",
+      "priority": "must",
+      "traces_to": [
+        "J2"
+      ]
+    },
+    {
+      "id": "RNF-1",
+      "kind": "nao_funcional",
+      "text": "Visual e tokens do DNA Nexx (cores, tipografia, componentes), com ícones em SVG",
+      "priority": "must",
+      "traces_to": []
+    },
+    {
+      "id": "RNF-2",
+      "kind": "nao_funcional",
+      "text": "Responsivo de 360 px a 1440 px e acessível (contraste AA, navegação por teclado, labels)",
+      "priority": "must",
+      "traces_to": []
+    },
+    {
+      "id": "RNF-3",
+      "kind": "nao_funcional",
+      "text": "Rótulo visível de demonstração: dados fictícios, nada é enviado",
+      "priority": "must",
+      "traces_to": []
+    }
+  ]
+}
