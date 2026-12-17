@@ -9,7 +9,7 @@ permissions:
 jobs:
   validar:
     runs-on: [self-hosted, petshop]
-    timeout-minutes: 5
+    timeout-minutes: 15  # runner próprio: setup/post mais lentos que no hospedado
     steps:
       - uses: actions/checkout@v4
         with:
