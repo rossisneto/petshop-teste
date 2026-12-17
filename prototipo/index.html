@@ -103,7 +103,10 @@ input[type=text],input[type=date]{min-height:44px;border:1.5px solid var(--borde
 footer{padding:32px 0;color:var(--text-muted);font-size:.875rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.book{grid-template-columns:minmax(0,1fr)}.summary{position:static}}
-@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero-art{display:none}nav.links{display:none}.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}}
+.so-celular{display:none}
+.falha{border:1px solid var(--danger,#b3261e);border-radius:12px;padding:16px 18px;background:#fff4f2;color:#7a1c14;grid-column:1/-1}
+.falha b{display:block;margin-bottom:4px}
+@media (max-width:720px){.so-celular{display:inline-flex}.hero .wrap{grid-template-columns:1fr}.hero-art{display:none}nav.links{display:none}.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:420px){.grid{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr}form.panel,.summary{padding:18px}input[type=date]{min-width:0;width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -140,7 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="eyebrow">Banho e tosa · cães e gatos</div>
     <h1>Seu pet limpinho, <em>sem fila e sem ligação.</em></h1>
     <p class="lede">Veja serviços e preços por porte e escolha o melhor horário para o banho e tosa em menos de um minuto.</p>
-    <div class="cta"><a class="btn btn-primary" href="#agendar">Agendar banho e tosa</a><a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a></div>
+    <div class="cta"><a class="btn btn-primary" href="#agendar">Agendar banho e tosa</a><a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a><a class="btn btn-ghost so-celular" href="#contato" id="atalho-contato">Contato e horário</a></div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 200 200" width="70%">
@@ -215,9 +218,27 @@ const PORTES=[{id:"P",nome:"Pequeno",dica:"até 10 kg"},{id:"M",nome:"Médio",di
 const HORAS=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"];
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const $=id=>document.getElementById(id);
+// Falha fechada: catálogo ausente ou malformado não vira vitrine nem agendamento; mostra erro explícito, sem preço inventado.
+function catalogoValido(ss,ps){
+  const ehTxt=v=>typeof v==="string"&&v.trim().length>0;
+  if(!Array.isArray(ps)||ps.length===0||!Array.isArray(ss)||ss.length===0)return false;
+  if(!ps.every(p=>p&&ehTxt(p.id)&&ehTxt(p.nome)&&ehTxt(p.dica)))return false;
+  if(new Set(ps.map(p=>p.id)).size!==ps.length||new Set(ss.map(s=>s&&s.id)).size!==ss.length)return false;
+  return ss.every(s=>s&&ehTxt(s.id)&&ehTxt(s.nome)&&ehTxt(s.desc)&&ehTxt(s.ico)&&s.p&&typeof s.p==="object"&&
+    ps.every(p=>Number.isInteger(s.p[p.id])&&s.p[p.id]>0));
+}
+const CATALOGO_OK=(()=>{try{return catalogoValido(SERVICOS,PORTES)}catch(_){return false}})();
+function falha(id,txt){const box=$(id);box.textContent="";const d=document.createElement("div");d.className="falha";d.setAttribute("role","alert");
+  const b=document.createElement("b");b.textContent="Serviços indisponíveis no momento.";d.append(b,txt);box.append(d)}
+if(!CATALOGO_OK){
+  falha("lista-servicos","Não foi possível carregar o catálogo de serviços e preços. Use o contato abaixo.");
+  falha("opt-servico","Agendamento indisponível: o catálogo de serviços não pôde ser carregado.");
+  $("form").querySelectorAll("input,button").forEach(e=>e.disabled=true);
+}else{
 $("lista-servicos").innerHTML=SERVICOS.map(s=>`<article class="card"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#${s.ico}"/></svg></span><h3>${s.nome}</h3><p>${s.desc}</p><ul class="prices">${PORTES.map(p=>`<li><span>${p.nome}</span><b>${brl(s.p[p.id])}</b></li>`).join("")}</ul></article>`).join("");
 $("opt-servico").innerHTML=SERVICOS.map(s=>`<label class="opt"><input type="radio" name="servico" value="${s.id}"><span><b>${s.nome}</b><small>a partir de ${brl(s.p.P)}</small></span></label>`).join("");
 $("opt-porte").innerHTML=PORTES.map(p=>`<label class="opt"><input type="radio" name="porte" value="${p.id}"><span><b>${p.nome}</b><small>${p.dica}</small></span></label>`).join("");
+}
 const hoje=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const amanha=new Date(hoje);amanha.setDate(hoje.getDate()+1);
 const max=new Date(hoje);max.setDate(hoje.getDate()+60);
