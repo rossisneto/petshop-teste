@@ -1,0 +1,78 @@
+{
+  "fonte": "GET /api/projects/petshop-teste/wizard",
+  "wizard_version": 68,
+  "viability": {
+    "project_id": "petshop-teste",
+    "status": "vigente",
+    "dimensions": {
+      "dados": {
+        "owner": "chief-petshop",
+        "rating": "alta",
+        "evidence": [
+          "Fora de escopo: dados reais e gravação"
+        ],
+        "justification": "Somente dados fictícios rotulados como demonstração; nenhum dado real de cliente é coletado ou gravado"
+      },
+      "tecnica": {
+        "owner": "chief-petshop",
+        "rating": "alta",
+        "evidence": [
+          "Escopo do TAC: só front, preview local"
+        ],
+        "justification": "Página estática em HTML/CSS/JS, sem backend nem integrações; o time já domina o DNA Nexx, usa lib GSAP"
+      },
+      "economica": {
+        "owner": "chief-petshop",
+        "rating": "alta",
+        "evidence": [
+          "Restrição do PO: sem gasto novo"
+        ],
+        "justification": "Sem custo novo: sem hospedagem, sem API paga, executado com recursos já existentes"
+      },
+      "operacional": {
+        "owner": "chief-petshop",
+        "rating": "alta",
+        "evidence": [
+          "TAC fora de escopo: publicação"
+        ],
+        "justification": "Nada vai para produção; o preview é servido localmente só para a UAT do PO"
+      },
+      "capacidade_execucao": {
+        "owner": "chief-petshop",
+        "rating": "alta",
+        "evidence": [
+          "EAP prevista de poucos pacotes"
+        ],
+        "justification": "Uma página com duas jornadas cabe numa entrega curta de um agente de front"
+      },
+      "comercial_estrategica": {
+        "owner": "chief-petshop",
+        "rating": "media",
+        "evidence": [
+          "Objetivo do TAC"
+        ],
+        "justification": "Valor é interno: validar o wizard do Flow ponta a ponta antes de usá-lo em clientes reais"
+      },
+      "juridica_seguranca_conformidade": {
+        "owner": "chief-petshop",
+        "rating": "alta",
+        "evidence": [
+          "Piso do DNA para protótipo"
+        ],
+        "justification": "Sem coleta de dados pessoais, sem segredo, sem publicação; o formulário não envia nada"
+      }
+    },
+    "recommendation": "GO",
+    "decision": {
+      "outcome": "GO",
+      "decided_at": "2026-12-16",
+      "decided_by": {
+        "id": "rossi",
+        "kind": "pessoa",
+        "role": "po",
+        "project_id": "petshop-teste"
+      },
+      "justification": "aprovacao de viabilidade pelo po"
+    }
+  }
+}
