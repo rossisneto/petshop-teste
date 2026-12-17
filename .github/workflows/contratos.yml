@@ -1,4 +1,5 @@
 # Valida contratos e exemplos a cada push e PR. O pipeline completo (E2E, bloqueio de merge) é da tarefa 9.1.
+# Roda no runner próprio da OCI (oci-nexx-petshop-teste): o billing do GitHub barra os runners hospedados.
 name: contratos
 on:
   push:
@@ -7,7 +8,7 @@ permissions:
   contents: read
 jobs:
   validar:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, petshop]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
