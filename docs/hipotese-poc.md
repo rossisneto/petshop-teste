@@ -3,7 +3,8 @@
 - Tarefa: `petshop-teste-6-1` (EAP 6.1, marco F0, TAC-PETSHOP-TESTE)
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
-- Situação: **proposta, aguardando aprovação do PO.** O experimento (tarefa 6.2) não deve começar antes dela.
+- Situação: **aprovada pelo PO em 2026-12-17 11:14:55 UTC** (ver seção 8), sem ajustes, na versão do commit `f2ce66f`.
+  A tarefa 6.2 pode começar a partir dessa data.
 
 ## 1. O que o PO aprova
 
@@ -65,5 +66,23 @@ pede experimento reproduzível por comando único.
 
 | Critério | Situação |
 |---|---|
-| Hipótese, timebox em dias e critério de sucesso registrados e aprovados pelo PO antes de começar | **Pendente:** registrados aqui; falta a aprovação do PO. A 6.2 não começou |
-| Critério de sucesso tem métrica e limiar numéricos | Atendido na proposta: seção 2 |
+| Hipótese, timebox em dias e critério de sucesso registrados e aprovados pelo PO antes de começar | Atendido: registrados aqui (commit `f2ce66f`) e aprovados pelo PO em 2026-12-17 11:14:55 UTC, antes do início da 6.2 (seção 8) |
+| Critério de sucesso tem métrica e limiar numéricos | Atendido: seção 2 (M1 a M5, cada uma com limiar numérico) |
+
+## 8. Registro da aprovação do PO
+
+A aprovação foi feita pelo próprio PO, na conta dele no Nexx.Flow. Não foi registrada por agente (risco R3 do RAID).
+
+| Campo | Valor |
+|---|---|
+| Ato | Retirada do impedimento `56f4fa98-1c54-47a7-b3d5-4f43ad581d8a` (categoria `decisao_negocio`), cujo único objeto era a aprovação da hipótese, do timebox de 2 dias e do critério M1 a M5 do commit `f2ce66f` |
+| Autor | `rossi` (tipo `pessoa`, papel `po`) |
+| Quando | 2026-12-17 11:14:55 UTC (evento `ImpedimentoResolvido`, versão 11 do stream `task:petshop-teste-6-1`); tarefa desbloqueada às 11:15:02 UTC (versão 12) |
+| Texto do PO | `decisao po` |
+| Hash do evento | `sha256:1f319bcb7067b4f89a2ba6d324c1b6b5e8f3181617e0a5e084421b4a00ad017c` |
+| Ajustes pedidos | Nenhum. A proposta vale como está na seção 1 e 2 |
+
+Ressalva: o impedimento pedia a frase literal "Aprovo a hipotese, o timebox de 2 dias e o criterio M1 a M5 do commit
+f2ce66f". O PO não usou essa frase; registrou `decisao po` ao retirar o impedimento. Este documento trata esse ato como a
+aprovação, porque o impedimento só podia ser retirado com aprovação ou com ajuste, e nenhum ajuste foi escrito. Se o PO não
+quis aprovar, basta reabrir a tarefa com o ajuste; a 6.2 não deve usar estes limiares até lá.
