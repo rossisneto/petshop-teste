@@ -3,17 +3,25 @@
 - Tarefa: `petshop-teste-1-1` (EAP 1.1, marco F3)
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
-- Situação: **RASCUNHO. Não aprovado pelo PO e ainda não registrado no Flow.**
+- Situação: **TAC, baseline e RAID aprovados pelo PO no wizard do Flow** (etapas 2 e 10, seção 1).
 
-O conteúdo das seções 2 a 5 está em `plano-wizard.json`, no formato das etapas 2 e 10 do wizard.
+As seções 2 a 5 e `plano-wizard.json` reproduzem o conteúdo aprovado, lido do wizard na versão 68 em 2026-12-16, 20:14 UTC. O
+que mudou depois, ou ainda depende de decisão, está na seção 6 e não faz parte do que foi aprovado.
 
-## 1. O que o PO precisa decidir
+## 1. Aprovação do PO
 
-1. Aprovar, ajustar ou recusar o TAC, a baseline e o RAID.
-2. Criar o repositório privado `rossisneto/petshop-teste` ou autorizar o executor a criar (I1).
-3. Escolher o destino das tarefas 12.1 e 12.2, que pressupõem uso real (I2). **Recomendação:** adaptar a 12.1 para rollback
-   local e retirar a 12.2, ligando o encerramento (1.2) à 12.1. A baseline passaria a 23 tarefas.
-4. Confirmar que a homologação pode ser feita em ambiente local (A1).
+| Etapa do wizard | Conteúdo | Situação | Autor | Data | Nota do PO |
+|---|---|---|---|---|---|
+| 2, Termo de abertura | TAC, marcos, DoR e DoD | aprovada | `rossi` (pessoa, papel `po`) | 2026-12-16 | "aprovado pelo po" |
+| 10, Recursos, custos e dependências | Baseline e RAID | aprovada | `rossi` (pessoa, papel `po`) | 2026-12-16 | "aprov po" |
+
+**Como conferir:** `GET /api/projects/petshop-teste/wizard`, campos `stages[].approved_by` e `plan`. A leitura foi liberada ao
+executor e ao revisor pela issue rossisneto/nexx-flow#330.
+
+**Por que vale para o conteúdo atual:** no código do Flow (`wizard_api.py`, funções `_approve` e `_put_stage`), só a sessão humana
+do PO aprova essas etapas, e editar uma etapa aprovada retira a aprovação. O wizard guarda a data, sem a hora.
+
+O registro feito pelo agente `chief-petshop` na tarefa (evento v26) não é usado como aceite.
 
 ## 2. TAC (TAC-PETSHOP-TESTE)
 
@@ -38,7 +46,7 @@ O conteúdo das seções 2 a 5 está em `plano-wizard.json`, no formato das etap
 - Coleta ou gravação de dado pessoal ou dado real de cliente
 - Integração com WhatsApp, agenda ou sistema de terceiros
 
-**Critérios de sucesso** (limiares propostos pelo autor)
+**Critérios de sucesso**
 
 - J1 e J2 concluídas do primeiro ao último passo no SHA homologado: 2 de 2
 - Testes E2E positivos e negativos de J1 e J2 aprovados no SHA homologado: 100%
@@ -61,13 +69,15 @@ O conteúdo das seções 2 a 5 está em `plano-wizard.json`, no formato das etap
 
 **Reúso (RR-01):** Reaproveita o Flow como registro do projeto, o modelo de EAP poc do wizard e o index.html e o e2e.py já existentes. Nenhum serviço novo.
 
-## 3. Baseline v1-proposta
+## 3. Baseline (v1-proposta)
 
-- **Escopo:** 24 tarefas, as mesmas que estão hoje no Flow.
-- **Esforço humano estimado pelo modelo `poc`:** 126 a 362 horas. É estimativa genérica do modelo, não medição.
+`v1-proposta` é o rótulo gravado no wizard; esta é a versão que o PO aprovou.
+
+- **Escopo:** 24 tarefas, as mesmas que estão no Flow.
 - **Teto de orçamento dos agentes:** 5760 minutos (240 por tarefa). É limite, não previsão.
 - **Prazo:** sem datas fixadas.
 - **Custo em dinheiro:** N/V, nenhum valor foi informado.
+- **Esforço humano:** 126 a 362 horas, estimativa genérica do modelo `poc`. Não está gravada na baseline do wizard.
 
 | Marco | Entrega | Tarefas | Critério de saída |
 |---|---|---|---|
@@ -81,7 +91,7 @@ O conteúdo das seções 2 a 5 está em `plano-wizard.json`, no formato das etap
 
 ## 4. RAID
 
-Os donos são propostos. Cada um precisa confirmar.
+Os três riscos de impacto alto têm dono: R1 (PO), R2 (claude) e R3 (codex).
 
 | ID | Tipo | Descrição | Prob. | Impacto | Resposta | Dono |
 |---|---|---|---|---|---|---|
@@ -89,11 +99,11 @@ Os donos são propostos. Cada um precisa confirmar.
 | R2 | Risco | Dado fictício é tomado por real, ou a página passa a coletar dado pessoal | baixa | alto | Manter o rótulo de demonstração e o teste de zero requisição externa em todo SHA | claude (executor) |
 | R3 | Risco | Agente registra aprovação no lugar do PO e o teste do wizard perde validade | baixa | alto | Aceitar só decisão gravada em sessão humana; o revisor confere o autor do registro | codex (revisor) |
 | R4 | Risco | O protótipo já pronto leva a pular discovery e validação | média | médio | Tratar o index.html como rascunho até o PO validar a tarefa 3.2 | chief-petshop (coordenador) |
-| I1 | Problema | O repositório rossisneto/petshop-teste não é encontrado no GitHub, então não há onde fazer push | — | alto | PO ou coordenador cria o repositório privado ou autoriza o executor a criar | PO |
-| I2 | Problema | As tarefas 12.1 e 12.2 pedem alertas, rollback e 30 dias de uso real, mas o projeto não prevê publicação | — | médio | PO escolhe entre retirar, adaptar ao ambiente local ou incluir publicação no escopo | PO |
-| I3 | Problema | Nenhuma tarefa depende da 1.1, então o trabalho pode avançar sem plano aprovado | — | médio | Coordenador decide se a 1.1 vira predecessora das tarefas de F4 | chief-petshop (coordenador) |
-| A1 | Premissa | Um ambiente local identificado por SHA serve como ambiente de homologação | — | — | PO confirma ao aprovar o TAC; se recusar, rever escopo e baseline | PO |
-| D1 | Dependência | O executor recebe 403 no wizard, onde TAC, baseline e RAID são gravados | — | — | Coordenador grava as etapas 2 e 10 a partir deste arquivo, ou libera a escrita ao executor | chief-petshop (coordenador) |
+| I1 | Problema | O repositório rossisneto/petshop-teste não é encontrado no GitHub, então não há onde fazer push | baixa | alto | PO ou coordenador cria o repositório privado ou autoriza o executor a criar | PO |
+| I2 | Problema | As tarefas 12.1 e 12.2 pedem alertas, rollback e 30 dias de uso real, mas o projeto não prevê publicação | baixa | médio | PO escolhe entre retirar, adaptar ao ambiente local ou incluir publicação no escopo | PO |
+| I3 | Problema | Nenhuma tarefa depende da 1.1, então o trabalho pode avançar sem plano aprovado | baixa | médio | Coordenador decide se a 1.1 vira predecessora das tarefas de F4 | chief-petshop (coordenador) |
+| A1 | Premissa | Um ambiente local identificado por SHA serve como ambiente de homologação | baixa | baixo | PO confirma ao aprovar o TAC; se recusar, rever escopo e baseline | PO |
+| D1 | Dependência | O executor recebe 403 no wizard, onde TAC, baseline e RAID são gravados | baixa | baixo | Coordenador grava as etapas 2 e 10 a partir deste arquivo, ou libera a escrita ao executor | chief-petshop (coordenador) |
 
 ## 5. DoR e DoD
 
@@ -114,12 +124,26 @@ Os donos são propostos. Cada um precisa confirmar.
 - Aceite do PO registrado por humano quando o critério exigir
 - Nenhum segredo ou dado pessoal em código, log ou evidência
 
-## 6. Aceite
+## 6. Depois da aprovação
 
-| Critério | Situação |
-|---|---|
-| TAC com escopo dentro e fora, critérios de sucesso e aprovação do PO registrados | **Pendente:** conteúdo redigido; faltam o registro no Flow e a aprovação do PO |
-| Baseline e RAID com dono para cada risco alto | **Pendente:** todo item de impacto alto tem dono proposto; falta o registro no Flow |
+**Situação dos itens do RAID em 2026-12-16**
 
-A aprovação deve ser feita pelo PO na própria sessão do wizard, nas etapas 2 e 10. Assinatura neste arquivo não substitui
-esse registro.
+- **I1, resolvido:** o repositório existe e recebe push.
+- **D1, resolvido:** as etapas 2 e 10 estão gravadas, e o executor já consegue ler o wizard.
+- **A1, aceita:** o TAC aprovado inclui homologação em ambiente local identificado por SHA.
+- **R3, ocorreu uma vez:** o evento v26 foi gravado por agente em nome do PO. A revisão barrou, como previsto na resposta ao risco.
+- **I2 e I3, abertos:** ver abaixo.
+
+**Decisões em aberto.** Nenhuma altera o plano aprovado enquanto não for tomada.
+
+| Item | Decisão | Quem | Até quando |
+|---|---|---|---|
+| I2 | O que fazer com a 12.1 e a 12.2, que pedem alertas, rollback e 30 dias de uso real num projeto sem publicação. Recomendação: adaptar a 12.1 para rollback local, retirar a 12.2 e ligar a 1.2 à 12.1. A baseline iria para 23 tarefas e 5520 minutos, e a etapa 10 precisaria de nova aprovação | PO | Antes de iniciar a 12.1 |
+| I3 | Se a 1.1 vira predecessora das tarefas de F4 | chief-petshop | Antes de iniciar a F4 |
+
+## 7. Aceite
+
+| Critério | Situação | Onde |
+|---|---|---|
+| TAC com escopo dentro e fora, critérios de sucesso e aprovação do PO registrados | Atendido | Seções 1 e 2; etapa 2 do wizard |
+| Baseline e RAID com dono para cada risco alto | Atendido | Seções 1, 3 e 4; etapa 10 do wizard |
