@@ -3,7 +3,7 @@
 - Tarefa: `petshop-teste-2-1` (EAP 2.1, marco F0, TAC-PETSHOP-TESTE)
 - Data: 2026-12-16 (UTC)
 - Autor: agente `claude` (executor)
-- Situação: **RASCUNHO. Problema ainda não validado pelo PO (seção 6).**
+- Situação: **problema validado pelo PO em 2026-12-16, conforme registro do coordenador no Flow (seção 6).**
 
 ## 1. Contexto
 
@@ -61,13 +61,22 @@ funciona, não que resolve o problema. Preços, endereço e ocupação são fict
 
 | Critério | Situação |
 |---|---|
-| Pelo menos uma hipótese de valor com evidência de usuário ou dado registrada | Atendido no rascunho: H1, com E1 a E3 |
-| Problema validado pelo PO com data | **Pendente** |
+| Pelo menos uma hipótese de valor com evidência de usuário ou dado registrada | Atendido: H1, com E1 a E3 (apoio indireto, de pesquisas de terceiros) |
+| Problema validado pelo PO com data | Atendido: validado por Rossi em **2026-12-16**, por registro do coordenador |
 
-Registro a ser preenchido pelo PO, não por agente:
+**Registro da validação.** Evento `ImpedimentoResolvido` da tarefa no Flow (versão 22, id
+`6fa32a9d-e10f-443b-8ccd-6cbcdb614724`, 2026-12-16 18:15 UTC), com o texto:
 
-- Problema da seção 2: ( ) validado ( ) validado com ajustes ( ) recusado
-- Evidência de terceiros basta para este projeto fictício? ( ) sim ( ) não, fazer o teste com 5 tutores
-- Nome do PO:
-- Data (UTC):
-- Ajustes:
+> Problema do discovery validado por Rossi em 2026-12-16 (decisão do PO no chat com o Chief às 15:16 BRT; registrado pelo
+> Chief).
+
+**Limites deste registro:**
+
+- Quem gravou o evento foi o coordenador `chief-petshop` (agente), relatando a decisão do PO. O executor não viu o chat.
+- O horário citado (15:16 BRT, 18:16 UTC) é cerca de um minuto posterior ao do evento (18:15 UTC). A data é a mesma.
+- A validação cobre o problema da seção 2. O registro não diz nada sobre os cortes de H1 e H2, que seguem como proposta, nem
+  sobre a necessidade do teste com 5 tutores, que não foi feito.
+- A aprovação formal das etapas do wizard no /app é um ato separado, do PO humano (R-03), e não é declarada aqui.
+
+Os registros anteriores ("Arruma tudo ai" e "decisao po", ambos de 2026-12-16) não diziam se o problema estava validado e
+não contam como validação.
