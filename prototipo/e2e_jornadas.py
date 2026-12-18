@@ -148,7 +148,7 @@ with sync_playwright() as p:
     check("RNF-3 só GET para o próprio servidor", reqs and all(m == "GET" and u.startswith(base) for m, u in reqs))
     check("Sem erros de JavaScript", not erros)
 
-    # Limitação conhecida: registrada, não conta como aprovação
+    # D4 (corrigido na 7.2): observação mantida; esperado False. A aprovação de D4 está em e2e_j2.py
     pg = abrir("2026-12-17T02:30:00Z"); pg.clock.fast_forward("01:00:00")
     preencher(pg, d="2026-12-17"); confirmar(pg)
     obs = {"pagina_aberta_na_virada_do_dia_aceita_data_de_hoje": confirmado(pg)}
