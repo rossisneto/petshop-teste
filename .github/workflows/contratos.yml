@@ -1,4 +1,4 @@
-# Valida contratos e exemplos a cada push e PR. O pipeline completo (E2E, bloqueio de merge) é da tarefa 9.1.
+# Valida contratos e exemplos e roda a suíte E2E (job e2e, tarefa 10.3) a cada push e PR. Bloqueio de merge é da tarefa 9.1.
 # Roda no runner próprio da OCI (oci-nexx-petshop-teste): o billing do GitHub barra os runners hospedados.
 name: contratos
 on:
@@ -16,3 +16,15 @@ jobs:
           persist-credentials: false
       - run: python3 -m pip install --user --break-system-packages jsonschema==4.23.0
       - run: python3 contracts/validar.py
+  e2e:
+    # Suíte E2E das jornadas essenciais J1 e J2 (tarefa 10.3). Playwright e Chromium já instalados no runner próprio.
+    runs-on: [self-hosted, petshop]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v e2e/test_suite.py
+      - run: python3 e2e/suite.py "$RUNNER_TEMP/e2e-evidencias"
+      - if: always()
+        run: cat "$RUNNER_TEMP/e2e-evidencias/resultado-suite.json" || true
