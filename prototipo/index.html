@@ -127,9 +127,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
-<div class="demo" role="note"><div class="wrap">
+<div class="demo" id="aviso-demo" role="note"><div class="wrap">
   <svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg>
-  <span><b>Demonstração.</b> Petshop fictício: nomes, preços, endereço e telefones são exemplos. Nenhum dado é enviado ou gravado.</span>
+  <span><b>Demonstração.</b> Petshop fictício: nomes, serviços, preços, horários, endereço e telefones são exemplos. Nenhum dado é enviado ou gravado.</span>
 </div></div>
 
 <header class="top"><div class="wrap">
@@ -143,7 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <div class="eyebrow">Banho e tosa · cães e gatos</div>
     <h1>Seu pet limpinho, <em>sem fila e sem ligação.</em></h1>
-    <p class="lede">Veja serviços e preços por porte e escolha o melhor horário para o banho e tosa em menos de um minuto.</p>
+    <p class="lede">Veja serviços e preços por porte e escolha o melhor horário para o banho e tosa. <span id="tempo-agendar">Tempo para agendar: <b>N/V</b> <span class="tag">não medido</span></span></p>
     <div class="cta"><a class="btn btn-primary" href="#agendar">Agendar banho e tosa</a><a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a><a class="btn btn-ghost so-celular" href="#contato" id="atalho-contato">Contato e horário</a></div>
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -160,14 +160,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="servicos"><div class="wrap">
   <div class="eyebrow">Serviços</div>
   <h2>O que fazemos pelo seu pet</h2>
-  <p class="sub">Preços por porte. <span class="tag">valores fictícios</span></p>
+  <p class="sub">Preços por porte. <span class="tag">serviços e valores fictícios</span></p>
   <div class="grid" id="lista-servicos"></div>
 </div></section>
 
 <section id="agendar" class="band"><div class="wrap">
   <div class="eyebrow" style="color:var(--text-inverse-muted)">Agendamento</div>
   <h2>Agende banho e tosa</h2>
-  <p class="sub">Quatro passos. Nada é enviado: no fim você vê a confirmação simulada.</p>
+  <p class="sub">Quatro passos. Nada é enviado: no fim você vê a confirmação simulada. <span class="tag" style="color:var(--text-inverse-muted)">serviços, preços e horários fictícios</span></p>
   <div class="book">
     <form class="panel" id="form" novalidate>
       <fieldset id="fs-servico"><legend><span class="n">1</span>Serviço</legend><div class="opts" id="opt-servico"></div><p class="err" id="e-servico" aria-live="polite"></p></fieldset>
@@ -177,16 +177,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </fieldset>
       <fieldset id="fs-quando"><legend><span class="n">4</span>Data e horário</legend>
         <label class="f" for="data">Data<input type="date" id="data" name="data"></label><p class="err" id="e-data" aria-live="polite"></p>
+        <p class="note" id="rotulo-ocupacao">Horários e ocupação simulados: não são a agenda de uma loja real.</p>
         <div class="slots" id="slots" role="group" aria-label="Horários" style="margin-top:12px"></div><p class="err" id="e-hora" aria-live="polite"></p>
       </fieldset>
       <button class="btn btn-primary" type="submit" style="width:100%">Confirmar agendamento</button>
       <div class="ok" id="ok" role="status" tabindex="-1">
         <h3><svg width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>Agendamento simulado</h3>
         <p id="ok-txt" style="margin:0"></p>
-        <p class="note">Demonstração: nenhum dado foi enviado ou gravado.</p>
+        <p class="note">Demonstração: serviço, valor e horário fictícios; nenhum dado foi enviado ou gravado.</p>
       </div>
     </form>
-    <aside class="summary" aria-live="polite">
+    <aside class="summary" id="painel-resumo" aria-live="polite">
       <h3>Resumo</h3>
       <dl><dt>Serviço</dt><dd id="r-servico">—</dd><dt>Porte</dt><dd id="r-porte">—</dd><dt>Pet</dt><dd id="r-pet">—</dd><dt>Quando</dt><dd id="r-quando">—</dd></dl>
       <div class="total"><span>Total</span><span id="r-total">—</span></div>
