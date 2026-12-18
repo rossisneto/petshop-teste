@@ -25,17 +25,17 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.6 var(--font)}
 a{color:var(--nx-urucum-forte)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+:focus-visible,input[type=date]:focus-within{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .demo{background:var(--warning-soft);color:var(--text);border-bottom:1px solid var(--border);font-size:.875rem}
 .demo .wrap{display:flex;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px}
 .demo svg{flex:none;color:var(--warning-text)}
 header.top{position:sticky;top:0;z-index:5;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text);font-size:1.15rem}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text);font-size:1.15rem}
 .brand svg{color:var(--nx-urucum)}
-nav.links{display:flex;gap:22px}
-nav.links a{color:var(--text-muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav.links{display:flex;gap:14px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--text-muted);text-decoration:none;font-weight:600;font-size:.95rem}
 nav.links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:700 .95rem var(--font);cursor:pointer;text-decoration:none}
 .btn-primary{background:var(--nx-urucum-forte);color:#fff}
@@ -52,6 +52,7 @@ h1 em{font-style:normal;color:var(--nx-urucum-forte)}
 .hero-art{background:var(--surface-inverse);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;color:var(--text-inverse)}
 .fio{height:1px;background:var(--border-strong);border:0;margin:0}
 section{padding:64px 0}
+section[id]{scroll-margin-top:64px}
 h2{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.25rem);letter-spacing:-.02em;line-height:1.1;margin:.2em 0 .5em}
 .sub{color:var(--text-muted);margin:0 0 28px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -168,15 +169,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>Agende banho e tosa</h2>
   <p class="sub">Quatro passos. Nada é enviado: no fim você vê a confirmação simulada.</p>
   <div class="book">
-    <form class="panel" id="form" novalidate aria-describedby="form-err">
-      <fieldset id="fs-servico"><legend><span class="n">1</span>Serviço</legend><div class="opts" id="opt-servico"></div><p class="err" id="e-servico"></p></fieldset>
-      <fieldset id="fs-porte"><legend><span class="n">2</span>Porte do pet</legend><div class="opts three" id="opt-porte"></div><p class="err" id="e-porte"></p></fieldset>
+    <form class="panel" id="form" novalidate>
+      <fieldset id="fs-servico"><legend><span class="n">1</span>Serviço</legend><div class="opts" id="opt-servico"></div><p class="err" id="e-servico" aria-live="polite"></p></fieldset>
+      <fieldset id="fs-porte"><legend><span class="n">2</span>Porte do pet</legend><div class="opts three" id="opt-porte"></div><p class="err" id="e-porte" aria-live="polite"></p></fieldset>
       <fieldset><legend><span class="n">3</span>Seu pet</legend>
-        <label class="f" for="pet">Nome do pet<input type="text" id="pet" name="pet" autocomplete="off" maxlength="40" placeholder="Ex.: Paçoca"></label><p class="err" id="e-pet"></p>
+        <label class="f" for="pet">Nome do pet<input type="text" id="pet" name="pet" autocomplete="off" maxlength="40" placeholder="Ex.: Paçoca"></label><p class="err" id="e-pet" aria-live="polite"></p>
       </fieldset>
       <fieldset id="fs-quando"><legend><span class="n">4</span>Data e horário</legend>
-        <label class="f" for="data">Data<input type="date" id="data" name="data"></label><p class="err" id="e-data"></p>
-        <div class="slots" id="slots" role="group" aria-label="Horários" style="margin-top:12px"></div><p class="err" id="e-hora"></p>
+        <label class="f" for="data">Data<input type="date" id="data" name="data"></label><p class="err" id="e-data" aria-live="polite"></p>
+        <div class="slots" id="slots" role="group" aria-label="Horários" style="margin-top:12px"></div><p class="err" id="e-hora" aria-live="polite"></p>
       </fieldset>
       <button class="btn btn-primary" type="submit" style="width:100%">Confirmar agendamento</button>
       <div class="ok" id="ok" role="status" tabindex="-1">
@@ -266,7 +267,7 @@ function resumo(){
   $("r-quando").textContent=d&&h?`${fmtData(d)}, ${h}`:(d?fmtData(d):"—");
   $("r-total").textContent=s&&p?brl(s.p[p.id]):"—";
 }
-function erro(id,msg,el){$(id).textContent=msg;if(el)el.classList.toggle("invalid",!!msg)}
+function erro(id,msg,el){$(id).textContent=msg;if(el){el.classList.toggle("invalid",!!msg);if(msg){el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",id)}else{el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby")}}}
 function validar(){
   let ok=true,first=null;const mark=(c,id,msg,el,f)=>{erro(id,c?"":msg,el);if(!c){ok=false;first=first||f}};
   mark(val("servico"),"e-servico","Escolha um serviço.",null,document.querySelector("input[name=servico]"));
