@@ -1,0 +1,42 @@
+{
+  "suite": "e2e-jornadas-essenciais",
+  "tarefa": "petshop-teste-10-3",
+  "sha": "5496ef1c30dde3366adf5605f90b64cb447f9263",
+  "ok": true,
+  "iniciado_em_utc": "2026-12-18T07:08:35Z",
+  "duracao_ms": 22711,
+  "ambiente": "local 127.0.0.1, Chromium Playwright (premissa A1)",
+  "jornadas": {
+    "J1": {
+      "ok": true,
+      "codigo_saida": 0,
+      "duracao_ms": 5457,
+      "motivos": [],
+      "aprovadas": 18,
+      "total": 18,
+      "positivas": 4,
+      "negativas": 6,
+      "dependencia_indisponivel": [
+        "J1.N recusa catálogo ausente (null): erro explícito, sem cards nem preços",
+        "J1.N controle: catálogo original pela mesma rota mostra 4 serviços"
+      ],
+      "index_html_sha256": "192f98e8e82ad83d6a18c4ee1f743630ef79e70edc9d4943638865d89eb68d5c"
+    },
+    "J2": {
+      "ok": true,
+      "codigo_saida": 0,
+      "duracao_ms": 17254,
+      "motivos": [],
+      "aprovadas": 31,
+      "total": 31,
+      "positivas": 5,
+      "negativas": 15,
+      "dependencia_indisponivel": [
+        "J2.N fonte indisponível: erro explícito, campos e confirmar desabilitados",
+        "J2.N fonte indisponível: envio forçado não gera confirmação nem total",
+        "J2.N controle: catálogo original pela mesma rota confirma"
+      ],
+      "index_html_sha256": "192f98e8e82ad83d6a18c4ee1f743630ef79e70edc9d4943638865d89eb68d5c"
+    }
+  }
+}
