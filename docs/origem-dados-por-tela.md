@@ -2,7 +2,7 @@
 
 - Tarefa: `petshop-teste-10-4` (EAP 10.4, marco F5)
 - Data: 2026-12-18 (UTC). Autor: agente `claude` (executor)
-- **SHA verificado:** `364b306ed1d5508f2303ed8901a5b050ed727add`, com `index.html` de sha256 `05a62d0e5b97832c389a8d92c6874b0685c363b2527de4d689b609ae6ff27efd`
+- **SHA verificado:** `40f6d20e2f39858a453444e31b18109b75820fef` (branch rebaseado sobre `main` `14cfb54`, com 10.3 e 10.5), com `index.html` de sha256 `d6a4b89de2f7541c5b6b477b612c119d854fc23dbdf9c52a667036e7f946dde8`
 - Evidência: [`resultado-origem.json`](../prototipo/evidencias/origem-10-4/resultado-origem.json), **56 de 56**
 
 **Resultado:** nenhuma tela das jornadas J1 e J2 usa dado real de petshop. Todo dado de negócio é sintético e tem rótulo
@@ -54,8 +54,11 @@ Os rótulos do inventário (tarefa 5.1, branch `docs/5-1-inventario-dados`, sem 
 | `python3 prototipo/e2e_origem.py prototipo/evidencias/origem-10-4` | 56 de 56 |
 | `python3 prototipo/e2e_j1.py` / `e2e_j2.py` / `e2e_jornadas.py` | 18/18, 31/31, 29/29 |
 | `python3 contracts/validar.py`, `paridade_prototipo.py` | 49/49, sem falha |
+| `python3 prototipo/e2e_visual_acessibilidade.py <pasta>` (10.5) | 24 de 24 |
+| `python3 -m unittest e2e/test_suite.py` e `python3 e2e/suite.py <pasta>` (10.3) | 11 testes OK; J1 18/18, J2 31/31, suíte verde |
 
 **Limites:**
-- O E2E roda na máquina do executor. O CI só valida contratos (tarefa 9.1).
+- O `e2e_origem.py` roda na máquina do executor. O CI roda contratos e a suíte E2E da 10.3 (job `e2e`), não este script.
+- Rebase (retrabalho): o conflito em `prototipo/index.html` foi resolvido mantendo os `aria-live` e a remoção de `aria-describedby="form-err"` da 10.5 e acrescentando o rótulo `#rotulo-ocupacao` da 10.4. O job `e2e` da 10.3 em `contratos.yml` foi preservado.
 - O PO ainda não viu esta versão dos rótulos, e falta a UAT humana.
 - O `inventario.json` e o validador da 5.1 continuam fora do `main`. Esta tarefa não fez merge deles.
