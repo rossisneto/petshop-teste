@@ -239,16 +239,19 @@ $("lista-servicos").innerHTML=SERVICOS.map(s=>`<article class="card"><span class
 $("opt-servico").innerHTML=SERVICOS.map(s=>`<label class="opt"><input type="radio" name="servico" value="${s.id}"><span><b>${s.nome}</b><small>a partir de ${brl(s.p.P)}</small></span></label>`).join("");
 $("opt-porte").innerHTML=PORTES.map(p=>`<label class="opt"><input type="radio" name="porte" value="${p.id}"><span><b>${p.nome}</b><small>${p.dica}</small></span></label>`).join("");
 }
-const hoje=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const amanha=new Date(hoje);amanha.setDate(hoje.getDate()+1);
-const max=new Date(hoje);max.setDate(hoje.getDate()+60);
-$("data").min=iso(amanha);$("data").max=iso(max);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+// D4: limites de data (dia local do navegador) recalculados a cada uso, não só ao abrir a página; a virada do dia com a página aberta
+// tira "hoje" da janela. Retorna {min,max} em AAAA-MM-DD.
+function limites(){const hoje=new Date();const a=new Date(hoje);a.setDate(hoje.getDate()+1);const m=new Date(hoje);m.setDate(hoje.getDate()+60);
+  const l={min:iso(a),max:iso(m)};$("data").min=l.min;$("data").max=l.max;return l}
+limites();
 // Ocupação fictícia determinística por data (simula horários indisponíveis)
 function ocupados(d){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%997;return HORAS.filter((_,i)=>(h+i*7)%4===0)}
 function domingo(d){return new Date(d+"T12:00:00").getDay()===0}
 function sabado(d){return new Date(d+"T12:00:00").getDay()===6}
+function livres(d){const occ=ocupados(d);return (sabado(d)?HORAS.filter(h=>h<"13:00"):HORAS).filter(h=>!occ.includes(h))}
 function renderSlots(){
-  const d=$("data").value;const box=$("slots");
+  limites();const d=$("data").value;const box=$("slots");
   if(!d){box.innerHTML='<span class="note" style="margin:0">Escolha uma data para ver os horários.</span>';return}
   if(domingo(d)){box.innerHTML='<span class="note" style="margin:0">Fechado aos domingos. Escolha outra data.</span>';return}
   const occ=ocupados(d);const hs=sabado(d)?HORAS.filter(h=>h<"13:00"):HORAS;
@@ -269,15 +272,16 @@ function validar(){
   mark(val("servico"),"e-servico","Escolha um serviço.",null,document.querySelector("input[name=servico]"));
   mark(val("porte"),"e-porte","Escolha o porte do pet.",null,document.querySelector("input[name=porte]"));
   mark($("pet").value.trim().length>=2,"e-pet","Informe o nome do pet (mínimo 2 letras).",$("pet"),$("pet"));
-  const d=$("data").value;const dOk=d&&d>=$("data").min&&d<=$("data").max&&!domingo(d);
+  const l=limites();const d=$("data").value;const dOk=/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=l.min&&d<=l.max&&!domingo(d);
   mark(dOk,"e-data",!d?"Escolha uma data.":domingo(d)?"Fechado aos domingos.":"Escolha uma data entre amanhã e os próximos 60 dias.",$("data"),$("data"));
-  mark(!dOk||val("hora"),"e-hora","Escolha um horário disponível.",null,document.querySelector("input[name=hora]:not(:disabled)"));
+  // Falha fechada: o horário tem de estar livre na data escolhida (não ocupado e dentro do expediente do dia).
+  mark(!dOk||livres(d).includes(val("hora")),"e-hora","Escolha um horário disponível.",null,document.querySelector("input[name=hora]:not(:disabled)"));
   if(first)first.focus();return ok;
 }
 $("form").addEventListener("change",e=>{if(e.target.id==="data"){renderSlots()}resumo();$("ok").classList.remove("show")});
-$("pet").addEventListener("input",resumo);
+$("pet").addEventListener("input",resumo);$("data").addEventListener("focus",limites);
 $("form").addEventListener("submit",e=>{
-  e.preventDefault();if(!validar())return;
+  e.preventDefault();$("ok").classList.remove("show");if(!validar())return;
   const s=SERVICOS.find(x=>x.id===val("servico")),p=PORTES.find(x=>x.id===val("porte"));
   $("ok-txt").textContent=`${s.nome} para ${$("pet").value.trim()} (porte ${p.nome.toLowerCase()}) em ${fmtData($("data").value)}, às ${val("hora")}. Total ${brl(s.p[p.id])}, pago no local.`;
   $("ok").classList.add("show");$("ok").focus();
