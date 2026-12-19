@@ -1,8 +1,9 @@
 """Testes da suíte de regressão sem navegador (python3 -m unittest discover -s regressao)."""
-import json, pathlib, sys, tempfile, unittest
+import importlib.util, json, pathlib, tempfile, unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import regressao as R
+# Carrega pelo caminho: "import regressao" pegaria o diretório regressao/ como pacote ao rodar da raiz.
+_spec = importlib.util.spec_from_file_location("regressao_suite", pathlib.Path(__file__).resolve().parent / "regressao.py")
+R = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(R)
 
 SHA = "a" * 40
 FONTES = {"J1": (R.RAIZ / "prototipo/e2e_j1.py").read_text("utf-8"), "J2": (R.RAIZ / "prototipo/e2e_j2.py").read_text("utf-8")}
