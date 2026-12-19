@@ -274,7 +274,7 @@ function validar(){
   mark(val("servico"),"e-servico","Escolha um serviço.",null,document.querySelector("input[name=servico]"));
   mark(val("porte"),"e-porte","Escolha o porte do pet.",null,document.querySelector("input[name=porte]"));
   mark($("pet").value.trim().length>=2,"e-pet","Informe o nome do pet (mínimo 2 letras).",$("pet"),$("pet"));
-  const l=limites();const d=$("data").value;const dOk=/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=l.min&&d<=l.max&&!domingo(d);
+  const l=limites();const d=$("data").value;const dOk=/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=l.min&&d<=l.max;
   mark(dOk,"e-data",!d?"Escolha uma data.":domingo(d)?"Fechado aos domingos.":"Escolha uma data entre amanhã e os próximos 60 dias.",$("data"),$("data"));
   // Falha fechada: o horário tem de estar livre na data escolhida (não ocupado e dentro do expediente do dia).
   mark(!dOk||livres(d).includes(val("hora")),"e-hora","Escolha um horário disponível.",null,document.querySelector("input[name=hora]:not(:disabled)"));
