@@ -1,0 +1,32 @@
+# Testes positivos e negativos de J1 e J2 a cada push e PR.
+# Roda em runner hospedado do GitHub (ubuntu-latest): repositório público desde 19/12/2026 (ver contratos.yml).
+# O nome do job é o check exigido em .github/rulesets/main.json: renomear um exige mudar o outro.
+name: jornadas
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  jornadas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI_JORNADAS_PARALELO: "2"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user --break-system-packages playwright==1.64.0
+      - run: python3 -m unittest discover -s prototipo -v
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 prototipo/ci_jornadas.py "$RUNNER_TEMP/evidencias"
+      # Artefato é só diagnóstico: cota de armazenamento esgotada não pode mascarar o resultado dos testes.
+      - if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: evidencias-jornadas
+          path: ${{ runner.temp }}/evidencias
+          if-no-files-found: ignore
+          retention-days: 7
