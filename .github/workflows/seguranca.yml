@@ -1,0 +1,19 @@
+# Varredura de segredos e de dependências a cada push e PR (tarefa 9.2). Ver docs/regressao-seguranca.md.
+name: seguranca
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  varredura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v seguranca/test_varredura.py
+      - run: python3 seguranca/varredura.py
+      - run: python3 -m pip install --user --break-system-packages pip-audit==2.9.0
+      - run: python3 -m pip_audit --strict -r seguranca/requisitos-ci.txt
