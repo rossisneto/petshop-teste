@@ -1,5 +1,7 @@
 # Valida contratos e exemplos e roda a suíte E2E (job e2e, tarefa 10.3) a cada push e PR. Bloqueio de merge é da tarefa 9.1.
-# Roda no runner próprio da OCI (oci-nexx-petshop-teste): o billing do GitHub barra os runners hospedados.
+# Roda em runner hospedado do GitHub (ubuntu-latest): o repositório é público (19/12/2026), então o runner hospedado é gratuito
+# e não depende do billing. O runner próprio da OCI (oci-nexx-petshop-teste) foi retirado: em repo público, PR de fork não deve
+# executar código na VPS.
 name: contratos
 on:
   push:
@@ -8,22 +10,24 @@ permissions:
   contents: read
 jobs:
   validar:
-    runs-on: [self-hosted, petshop]
-    timeout-minutes: 15  # runner próprio: setup/post mais lentos que no hospedado
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - run: python3 -m pip install --user --break-system-packages jsonschema==4.23.0
       - run: python3 contracts/validar.py
   e2e:
-    # Suíte E2E das jornadas essenciais J1 e J2 (tarefa 10.3). Playwright e Chromium já instalados no runner próprio.
-    runs-on: [self-hosted, petshop]
+    # Suíte E2E das jornadas essenciais J1 e J2 (tarefa 10.3). Playwright e Chromium instalados no próprio job.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - run: python3 -m pip install --user --break-system-packages jsonschema==4.23.0 playwright==1.64.0
+      - run: python3 -m playwright install --with-deps chromium
       - run: python3 -m unittest -v e2e/test_suite.py
       - run: python3 e2e/suite.py "$RUNNER_TEMP/e2e-evidencias"
       - if: always()
