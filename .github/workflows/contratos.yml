@@ -30,5 +30,8 @@ jobs:
       - run: python3 -m playwright install --with-deps chromium
       - run: python3 -m unittest -v e2e/test_suite.py
       - run: python3 e2e/suite.py "$RUNNER_TEMP/e2e-evidencias"
+      # Regressão dos defeitos já corrigidos (tarefa 9.2) sobre o resultado da suíte deste mesmo SHA.
+      - run: python3 -m unittest -v regressao/test_regressao.py
+      - run: python3 regressao/regressao.py "$RUNNER_TEMP/e2e-evidencias"
       - if: always()
         run: cat "$RUNNER_TEMP/e2e-evidencias/resultado-suite.json" || true
