@@ -1,13 +1,14 @@
 """Cobertura passo a passo de J1 e J2 no protótipo, com casos negativos e de calendário.
 
-Uso: python3 e2e_jornadas.py <pasta-de-evidencias>
-Serve o index.html ao lado deste arquivo em 127.0.0.1 e sai com código 1 se algo falhar.
+Uso: python3 e2e_jornadas.py <pasta-de-evidencias> [pasta-com-index.html]
+Serve o index.html (por padrão, o que está ao lado deste arquivo) em 127.0.0.1 e sai com código 1 se algo falhar.
 Relógio simulado; instantes em UTC, fuso do navegador America/Sao_Paulo (UTC-3).
 """
-import functools, hashlib, http.server, json, pathlib, sys, threading
+import functools, hashlib, http.server, json, pathlib, re, sys, threading
 from playwright.sync_api import sync_playwright
 
-AQUI = pathlib.Path(__file__).resolve().parent
+AQUI = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else __file__).resolve()
+AQUI = AQUI if AQUI.is_dir() else AQUI.parent
 SAIDA = pathlib.Path(sys.argv[1]); SAIDA.mkdir(parents=True, exist_ok=True)
 QUARTA = "2026-12-16T15:00:00Z"  # 12h em São Paulo
 SEXTA, SABADO, DOMINGO = "2026-12-18", "2026-12-19", "2026-12-20"
@@ -67,7 +68,8 @@ with sync_playwright() as p:
     pg.click("nav.links a[href='#servicos']")
     cards = pg.locator("#lista-servicos .card").all()
     check("J1.2 cada serviço com descrição, 3 preços e rótulo fictício",
-          all(c.locator("p").inner_text() and c.locator(".prices li").count() == 3 and "R$" in c.inner_text() for c in cards)
+          all(c.locator("p").inner_text() and c.locator(".prices li").count() == 3
+              and len(re.findall(r"R\$\s\d+,\d{2}", c.locator(".prices").inner_text())) == 3 for c in cards)
           and pg.locator("#servicos .tag").is_visible())
     foto(pg, "j1-2-servicos.png")
     pg.click("nav.links a[href='#contato']")
