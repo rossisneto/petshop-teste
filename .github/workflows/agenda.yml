@@ -1,0 +1,29 @@
+# Fatia 1 do backend da Agenda (issue #23): API + testes de aceite em PostgreSQL 16 descartável (service container).
+# Dados fictícios; o banco nasce e morre com o job, sem segredo (trust só dentro do runner efêmero).
+name: agenda
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 20
+    env:
+      AGENDA_TEST_DSN: "host=127.0.0.1 port=5432 dbname=postgres user=postgres"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user --break-system-packages psycopg==3.2.3 psycopg-binary==3.2.3
+      - run: python3 -m unittest -v agenda/test_agenda.py
