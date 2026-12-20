@@ -180,6 +180,54 @@ class CelularPainel(unittest.TestCase):
         pg.goto(f"{self.base}/painel?loja=inexistente&data={self.dia}")
         expect(pg.locator("#estado")).to_contain_text("loja_desconhecida")
 
+    def test_5_painel_descarta_resposta_fora_de_ordem(self):
+        # Revisão: reter GET loja=centro, trocar para bairro (lista vazia) e só então liberar centro.
+        # A resposta antiga não pode aparecer sob o filtro bairro.
+        ctx = self.browser.new_context(timezone_id=FUSO, locale="pt-BR")
+        self.addCleanup(ctx.close)
+        pg = ctx.new_page()
+        retidas = []
+
+        def reter(route):
+            if "loja=centro" in route.request.url:
+                retidas.append(route)  # segura sem responder
+            else:
+                route.continue_()
+        pg.route("**/painel/reservas*", reter)
+        pg.goto(f"{self.base}/painel?loja=centro&data={self.dia}")
+        expect(pg.locator("#estado")).to_have_text("Carregando…")
+        self.assertEqual(len(retidas), 1)
+        pg.fill("#loja", "bairro")
+        pg.click("button[type=submit]")
+        expect(pg.locator("#estado")).to_have_text("Nenhuma reserva ativa nesta data.")
+        corpo = ('{"loja":"centro","data":"%s","reservas":[{"id":"reserva-centro","inicio":"%sT13:00:00Z",'
+                 '"fim":"%sT14:00:00Z","servico":"banho","pet":"Rex","cliente":"Cliente Centro"}]}') % ((self.dia,) * 3)
+        try:
+            retidas[0].fulfill(status=200, content_type="application/json", body=corpo)
+        except Exception:
+            pass  # consulta já abortada pelo painel: também é o comportamento esperado
+        pg.wait_for_timeout(300)
+        self.assertIn("loja=bairro", pg.url)
+        expect(pg.locator("#loja")).to_have_value("bairro")
+        expect(pg.locator("#estado")).to_have_text("Nenhuma reserva ativa nesta data.")
+        expect(pg.locator("#linhas tr")).to_have_count(0)
+        expect(pg.locator("#tabela")).to_be_hidden()
+        self.assertNotIn("Cliente Centro", pg.content())
+
+    def test_6_painel_recusa_resposta_de_outra_loja_ou_data(self):
+        ctx = self.browser.new_context(timezone_id=FUSO, locale="pt-BR")
+        self.addCleanup(ctx.close)
+        pg = ctx.new_page()
+        linha = '{"id":"x","inicio":"%sT13:00:00Z","fim":"%sT14:00:00Z","servico":"banho","pet":"Rex","cliente":"Intruso"}' % (
+            self.dia, self.dia)
+        for loja, data in (("centro", self.dia), ("bairro", "2000-01-01")):
+            corpo = '{"loja":"%s","data":"%s","reservas":[%s]}' % (loja, data, linha)
+            pg.unroute("**/painel/reservas*")
+            pg.route("**/painel/reservas*", lambda r, _req=None, b=corpo: r.fulfill(status=200, content_type="application/json", body=b))
+            pg.goto(f"{self.base}/painel?loja=bairro&data={self.dia}")
+            expect(pg.locator("#estado")).to_contain_text("resposta_invalida")
+            expect(pg.locator("#linhas tr")).to_have_count(0)
+
 
 if __name__ == "__main__":
     unittest.main()

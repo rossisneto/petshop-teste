@@ -39,16 +39,24 @@ const $=id=>document.getElementById(id),FUSO="America/Sao_Paulo";
 const q=new URLSearchParams(location.search);$("loja").value=q.get("loja")||"";$("data").value=q.get("data")||"";
 const hora=i=>new Date(i).toLocaleTimeString("pt-BR",{timeZone:FUSO,hour:"2-digit",minute:"2-digit"});
 function celula(tr,t,cls){const td=document.createElement("td");if(cls){const c=document.createElement("code");c.textContent=t;td.append(c)}else td.textContent=t;tr.append(td)}
+// Respostas fora de ordem: cada consulta recebe uma geração; a anterior é abortada e qualquer resposta que não seja
+// da geração atual, ou cuja loja/data não confira com o filtro vigente, é descartada. A tabela é trocada de uma vez.
+let geracao=0,emCurso=null;
 async function carregar(){
-  const loja=$("loja").value.trim(),data=$("data").value;$("tabela").hidden=true;$("linhas").textContent="";$("estado").className="";
+  const minha=++geracao;if(emCurso)emCurso.abort();const ctl=new AbortController();emCurso=ctl;
+  const loja=$("loja").value.trim(),data=$("data").value;$("tabela").hidden=true;$("linhas").replaceChildren();$("estado").className="";
   if(!/^[a-z0-9-]{1,40}$/.test(loja)||!/^\d{4}-\d{2}-\d{2}$/.test(data)){$("estado").className="erro";$("estado").textContent="Informe loja e data.";return}
   $("estado").textContent="Carregando…";
-  try{const r=await fetch(`/painel/reservas?loja=${encodeURIComponent(loja)}&data=${data}`);const j=await r.json();
-    if(!r.ok||!Array.isArray(j.reservas)||j.loja!==loja)throw new Error(j&&j.erro||"resposta_invalida");
-    for(const x of j.reservas){const tr=document.createElement("tr");tr.dataset.id=x.id;
-      celula(tr,`${hora(x.inicio)}–${hora(x.fim)}`);celula(tr,x.servico);celula(tr,x.pet);celula(tr,x.cliente);celula(tr,x.id,true);$("linhas").append(tr)}
-    $("tabela").hidden=j.reservas.length===0;$("estado").textContent=j.reservas.length?`${j.reservas.length} reserva(s) ativa(s).`:"Nenhuma reserva ativa nesta data.";
-  }catch(e){$("estado").className="erro";$("estado").textContent="Não foi possível carregar as reservas ("+String(e.message).slice(0,60)+")."}
+  const vigente=()=>minha===geracao&&$("loja").value.trim()===loja&&$("data").value===data;
+  try{const r=await fetch(`/painel/reservas?loja=${encodeURIComponent(loja)}&data=${data}`,{signal:ctl.signal});const j=await r.json();
+    if(!vigente())return;
+    if(!r.ok||!j||!Array.isArray(j.reservas)||j.loja!==loja||j.data!==data)throw new Error(j&&j.erro||"resposta_invalida");
+    const novas=j.reservas.map(x=>{const tr=document.createElement("tr");tr.dataset.id=x.id;
+      celula(tr,`${hora(x.inicio)}–${hora(x.fim)}`);celula(tr,x.servico);celula(tr,x.pet);celula(tr,x.cliente);celula(tr,x.id,true);return tr});
+    $("linhas").replaceChildren(...novas);
+    $("tabela").hidden=novas.length===0;$("estado").textContent=novas.length?`${novas.length} reserva(s) ativa(s).`:"Nenhuma reserva ativa nesta data.";
+  }catch(e){if(!vigente())return;$("linhas").replaceChildren();$("tabela").hidden=true;$("estado").className="erro";$("estado").textContent="Não foi possível carregar as reservas ("+String(e.message).slice(0,60)+")."}
+  finally{if(emCurso===ctl)emCurso=null}
 }
 $("filtro").addEventListener("submit",e=>{e.preventDefault();history.replaceState(null,"",`?loja=${encodeURIComponent($("loja").value.trim())}&data=${$("data").value}`);carregar()});
 carregar();
