@@ -6,6 +6,8 @@ Rotas (JSON; horários em ISO 8601 com fuso, gravados em UTC):
   DELETE /reservas/{id}                          cancela (idempotente)
   POST   /reservas/{id}/remarcar                 {"inicio": "..."} (atômico)
   GET    /painel/reservas?loja&data              reservas ativas do dia, mesmo id do celular
+  GET    /?loja=ID                               protótipo do celular (prototipo/index.html) em modo conectado
+  GET    /painel?loja=ID&data=AAAA-MM-DD         painel da loja (agenda/painel.html), lê /painel/reservas
 
 Falha fechada: parâmetro ausente/malformado, loja/serviço desconhecido ou horário fora do expediente = recusa.
 Uso: AGENDA_DSN="host=... dbname=..." python3 agenda/api.py [porta]
@@ -29,6 +31,10 @@ SCHEMA_SQL = (Path(__file__).parent / "schema.sql").read_text()
 PASSO = timedelta(minutes=15)
 CHAVE_RE = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
 CAMPOS_RESERVA = {"loja", "servico", "inicio", "pet", "cliente"}
+RAIZ = Path(__file__).resolve().parent.parent
+# Páginas servidas pela própria API (mesma origem: sem CORS). Lista fechada; nada de caminho vindo da URL.
+PAGINAS = {"/": RAIZ / "prototipo" / "index.html", "/index.html": RAIZ / "prototipo" / "index.html",
+           "/painel": RAIZ / "agenda" / "painel.html"}
 
 
 class Recusa(Exception):
@@ -262,6 +268,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(dados)
 
+    def _pagina(self, arquivo):
+        dados = arquivo.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(dados)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(dados)
+
     def _corpo(self):
         n = int(self.headers.get("Content-Length") or 0)
         if n > 16384:
@@ -286,6 +301,8 @@ class Handler(BaseHTTPRequestHandler):
             self._rodar(lambda c: disponibilidade(c, q.get("loja"), q.get("servico"), q.get("data")))
         elif u.path == "/painel/reservas":
             self._rodar(lambda c: painel(c, q.get("loja"), q.get("data")))
+        elif u.path in PAGINAS:
+            self._pagina(PAGINAS[u.path])
         else:
             self._responder(404, {"erro": "rota_desconhecida"})
 

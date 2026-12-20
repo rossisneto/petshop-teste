@@ -10,6 +10,8 @@ N unidades internas por serviço, `EXCLUDE` em `[início, fim)` UTC, reserva e e
 | `DELETE /reservas/{id}` | cancela, libera a vaga, evento `booking.cancelled.v1`; idempotente |
 | `POST /reservas/{id}/remarcar` `{"inicio"}` | atômica; sem vaga = 409 e original intacta; mesmo horário = nada muda |
 | `GET /painel/reservas?loja&data` | reservas ativas da loja no dia, mesmo `id` do celular |
+| `GET /?loja=ID` | protótipo do celular (`prototipo/index.html`) em **modo conectado**: horários da API e reserva gravada |
+| `GET /painel?loja=ID&data=AAAA-MM-DD` | painel da loja (`agenda/painel.html`): lista as reservas do dia com o código |
 
 Almoço e pausa individual são `bloqueio` por unidade (funcionário): afetam só aquela unidade.
 
@@ -19,5 +21,14 @@ Rodar os testes (banco DESCARTÁVEL; o teste recria o schema `public`):
 
 Subir a API: `AGENDA_DSN=... python3 agenda/api.py 8023`.
 
-Fora desta entrega (pendente): ligar o `prototipo/index.html` à API e o E2E Playwright celular ↔ painel.
-O vínculo celular ↔ painel está provado no nível da API (`test_reserva_do_celular_aparece_no_painel_com_mesmo_id`).
+Ponta a ponta no navegador (Playwright, Chromium):
+
+    AGENDA_TEST_DSN=... AGENDA_E2E_EVID=/tmp/evid python3 -m unittest -v agenda/test_e2e_celular_painel.py
+
+O teste abre `/?loja=centro` num celular (360×740, toque, fuso America/Sao_Paulo), escolhe serviço, porte, pet, nome,
+data e horário livre, confirma (POST `/reservas` com `Idempotency-Key`), lê o código da reserva, confere a linha no banco,
+repete o toque (mesma reserva, nada duplicado), abre `/painel?loja=centro&data=...` num desktop, acha a linha com o mesmo
+código, **recarrega** e confere de novo; a loja `bairro` não a vê. Negativos: horário lotado some, resposta malformada
+de `/disponibilidade` = nenhum horário, recusa do POST = sem confirmação, painel sem filtro/loja desconhecida = erro.
+
+Sem `?loja` (ou aberto por `file://`), o `index.html` segue no modo demonstração (nada enviado), como nas jornadas J1/J2.
