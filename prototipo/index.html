@@ -129,7 +129,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <div class="demo" id="aviso-demo" role="note"><div class="wrap">
   <svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg>
-  <span><b>Demonstração.</b> Petshop fictício: nomes, serviços, preços, horários, endereço e telefones são exemplos. Nenhum dado é enviado ou gravado.</span>
+  <span id="aviso-txt"><b>Demonstração.</b> Petshop fictício: nomes, serviços, preços, horários, endereço e telefones são exemplos. Nenhum dado é enviado ou gravado.</span>
 </div></div>
 
 <header class="top"><div class="wrap">
@@ -167,24 +167,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="agendar" class="band"><div class="wrap">
   <div class="eyebrow" style="color:var(--text-inverse-muted)">Agendamento</div>
   <h2>Agende banho e tosa</h2>
-  <p class="sub">Quatro passos. Nada é enviado: no fim você vê a confirmação simulada. <span class="tag" style="color:var(--text-inverse-muted)">serviços, preços e horários fictícios</span></p>
+  <p class="sub" id="sub-agendar">Quatro passos. Nada é enviado: no fim você vê a confirmação simulada. <span class="tag" style="color:var(--text-inverse-muted)">serviços, preços e horários fictícios</span></p>
   <div class="book">
     <form class="panel" id="form" novalidate>
       <fieldset id="fs-servico"><legend><span class="n">1</span>Serviço</legend><div class="opts" id="opt-servico"></div><p class="err" id="e-servico" aria-live="polite"></p></fieldset>
       <fieldset id="fs-porte"><legend><span class="n">2</span>Porte do pet</legend><div class="opts three" id="opt-porte"></div><p class="err" id="e-porte" aria-live="polite"></p></fieldset>
       <fieldset><legend><span class="n">3</span>Seu pet</legend>
         <label class="f" for="pet">Nome do pet<input type="text" id="pet" name="pet" autocomplete="off" maxlength="40" placeholder="Ex.: Paçoca"></label><p class="err" id="e-pet" aria-live="polite"></p>
+        <div id="bloco-cliente" hidden><label class="f" for="cliente">Seu nome<input type="text" id="cliente" name="cliente" autocomplete="off" maxlength="60" placeholder="Ex.: Maria"></label><p class="err" id="e-cliente" aria-live="polite"></p></div>
       </fieldset>
       <fieldset id="fs-quando"><legend><span class="n">4</span>Data e horário</legend>
         <label class="f" for="data">Data<input type="date" id="data" name="data"></label><p class="err" id="e-data" aria-live="polite"></p>
         <p class="note" id="rotulo-ocupacao">Horários e ocupação simulados: não são a agenda de uma loja real.</p>
         <div class="slots" id="slots" role="group" aria-label="Horários" style="margin-top:12px"></div><p class="err" id="e-hora" aria-live="polite"></p>
       </fieldset>
-      <button class="btn btn-primary" type="submit" style="width:100%">Confirmar agendamento</button>
+      <button class="btn btn-primary" type="submit" id="btn-confirmar" style="width:100%">Confirmar agendamento</button>
+      <p class="err" id="e-envio" role="alert"></p>
       <div class="ok" id="ok" role="status" tabindex="-1">
-        <h3><svg width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>Agendamento simulado</h3>
+        <h3><svg width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg><span id="ok-titulo">Agendamento simulado</span></h3>
         <p id="ok-txt" style="margin:0"></p>
-        <p class="note">Demonstração: serviço, valor e horário fictícios; nenhum dado foi enviado ou gravado.</p>
+        <p class="note" id="ok-nota">Demonstração: serviço, valor e horário fictícios; nenhum dado foi enviado ou gravado.</p>
       </div>
     </form>
     <aside class="summary" id="painel-resumo" aria-live="polite">
@@ -218,6 +220,11 @@ const SERVICOS=[
   {id:"hidratacao",nome:"Hidratação",desc:"Máscara para pelos ressecados, com banho.",ico:"i-sparkle",p:{P:70,M:85,G:110}}];
 const PORTES=[{id:"P",nome:"Pequeno",dica:"até 10 kg"},{id:"M",nome:"Médio",dica:"10 a 25 kg"},{id:"G",nome:"Grande",dica:"acima de 25 kg"}];
 const HORAS=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"];
+// Modo conectado (issue #23): servido pela API da Agenda (agenda/api.py) com ?loja=ID, horários vêm de /disponibilidade
+// e a reserva é gravada via POST /reservas (Idempotency-Key). Sem ?loja ou fora de http(s), segue o modo demonstração.
+const LOJA=(()=>{const l=new URLSearchParams(location.search).get("loja");return /^https?:$/.test(location.protocol)&&l&&/^[a-z0-9-]{1,40}$/.test(l)?l:""})();
+const API=!!LOJA,FUSO_LOJA="America/Sao_Paulo";let SLOTS_API=[],CHAVE=null,CHAVE_CORPO="",SEQ=0,CONSULTA="";
+const horaLoja=i=>new Date(i).toLocaleTimeString("pt-BR",{timeZone:FUSO_LOJA,hour:"2-digit",minute:"2-digit"});
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const $=id=>document.getElementById(id);
 // Falha fechada: catálogo ausente ou malformado não vira vitrine nem agendamento; mostra erro explícito, sem preço inventado.
@@ -251,13 +258,31 @@ limites();
 function ocupados(d){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%997;return HORAS.filter((_,i)=>(h+i*7)%4===0)}
 function domingo(d){return new Date(d+"T12:00:00").getDay()===0}
 function sabado(d){return new Date(d+"T12:00:00").getDay()===6}
-function livres(d){const occ=ocupados(d);return (sabado(d)?HORAS.filter(h=>h<"13:00"):HORAS).filter(h=>!occ.includes(h))}
-function renderSlots(){
+function livres(d){if(API)return SLOTS_API.slice();const occ=ocupados(d);return (sabado(d)?HORAS.filter(h=>h<"13:00"):HORAS).filter(h=>!occ.includes(h))}
+function renderSlots(forcar){
   limites();const d=$("data").value;const box=$("slots");
   if(!d){box.innerHTML='<span class="note" style="margin:0">Escolha uma data para ver os horários.</span>';return}
   if(domingo(d)){box.innerHTML='<span class="note" style="margin:0">Fechado aos domingos. Escolha outra data.</span>';return}
+  if(API)return slotsApi(d,box,forcar);
   const occ=ocupados(d);const hs=sabado(d)?HORAS.filter(h=>h<"13:00"):HORAS;
   box.innerHTML=hs.map(h=>`<label class="opt"><input type="radio" name="hora" value="${h}" ${occ.includes(h)?"disabled":""}><span>${h}${occ.includes(h)?'<small>ocupado</small>':''}</span></label>`).join("");
+}
+// Falha fechada: resposta ausente/malformada da API = nenhum horário oferecido, com aviso.
+async function slotsApi(d,box,forcar){
+  const s=val("servico");
+  // change repetido (ex.: blur do campo data) com a mesma data+serviço não reconsulta nem apaga a escolha.
+  if(!forcar&&s&&CONSULTA===d+"|"+s)return;
+  SLOTS_API=[];CONSULTA=s?d+"|"+s:"";const meu=++SEQ;
+  if(!s){box.innerHTML='<span class="note" style="margin:0">Escolha o serviço para ver os horários.</span>';return}
+  box.innerHTML='<span class="note" style="margin:0">Carregando horários…</span>';
+  try{const r=await fetch(`/disponibilidade?loja=${encodeURIComponent(LOJA)}&servico=${encodeURIComponent(s)}&data=${d}`);
+    const j=await r.json();if(!r.ok||!Array.isArray(j.horarios))throw new Error("disp");
+    if(meu!==SEQ)return; // só a consulta mais recente desenha os horários
+    const antes=val("hora");
+    SLOTS_API=j.horarios.filter(x=>x&&typeof x.inicio==="string").map(x=>x.inicio);
+    box.innerHTML=SLOTS_API.length?SLOTS_API.map(i=>`<label class="opt"><input type="radio" name="hora" value="${i}" ${i===antes?"checked":""}><span>${horaLoja(i)}</span></label>`).join("")
+      :'<span class="note" style="margin:0">Sem horários livres nesta data.</span>';
+  }catch(_){if(meu!==SEQ)return;SLOTS_API=[];CONSULTA="";box.innerHTML='<span class="note" style="margin:0">Não foi possível carregar os horários. Tente de novo.</span>'}
 }
 function val(n){const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:""}
 function fmtData(d){return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"})}
@@ -265,7 +290,7 @@ function resumo(){
   const s=SERVICOS.find(x=>x.id===val("servico")),p=PORTES.find(x=>x.id===val("porte")),d=$("data").value,h=val("hora");
   $("r-servico").textContent=s?s.nome:"—";$("r-porte").textContent=p?p.nome:"—";
   $("r-pet").textContent=$("pet").value.trim()||"—";
-  $("r-quando").textContent=d&&h?`${fmtData(d)}, ${h}`:(d?fmtData(d):"—");
+  $("r-quando").textContent=d&&h?`${fmtData(d)}, ${API?horaLoja(h):h}`:(d?fmtData(d):"—");
   $("r-total").textContent=s&&p?brl(s.p[p.id]):"—";
 }
 function erro(id,msg,el){$(id).textContent=msg;if(el){el.classList.toggle("invalid",!!msg);if(msg){el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",id)}else{el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby")}}}
@@ -274,20 +299,43 @@ function validar(){
   mark(val("servico"),"e-servico","Escolha um serviço.",null,document.querySelector("input[name=servico]"));
   mark(val("porte"),"e-porte","Escolha o porte do pet.",null,document.querySelector("input[name=porte]"));
   mark($("pet").value.trim().length>=2,"e-pet","Informe o nome do pet (mínimo 2 letras).",$("pet"),$("pet"));
+  if(API)mark($("cliente").value.trim().length>1,"e-cliente","Informe seu nome (mínimo 2 letras).",$("cliente"),$("cliente"));
   const l=limites();const d=$("data").value;const dOk=/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=l.min&&d<=l.max&&!domingo(d);
   mark(dOk,"e-data",!d?"Escolha uma data.":domingo(d)?"Fechado aos domingos.":"Escolha uma data entre amanhã e os próximos 60 dias.",$("data"),$("data"));
   // Falha fechada: o horário tem de estar livre na data escolhida (não ocupado e dentro do expediente do dia).
   mark(!dOk||livres(d).includes(val("hora")),"e-hora","Escolha um horário disponível.",null,document.querySelector("input[name=hora]:not(:disabled)"));
   if(first)first.focus();return ok;
 }
-$("form").addEventListener("change",e=>{if(e.target.id==="data"){renderSlots()}resumo();$("ok").classList.remove("show")});
+$("form").addEventListener("change",e=>{if(e.target.id==="data"||(API&&e.target.name==="servico")){renderSlots()}resumo();$("ok").classList.remove("show")});
 $("pet").addEventListener("input",resumo);$("data").addEventListener("focus",limites);
 $("form").addEventListener("submit",e=>{
-  e.preventDefault();$("ok").classList.remove("show");if(!validar())return;
+  e.preventDefault();$("ok").classList.remove("show");$("e-envio").textContent="";if(!validar())return;
   const s=SERVICOS.find(x=>x.id===val("servico")),p=PORTES.find(x=>x.id===val("porte"));
+  if(API)return enviar(s,p);
   $("ok-txt").textContent=`${s.nome} para ${$("pet").value.trim()} (porte ${p.nome.toLowerCase()}) em ${fmtData($("data").value)}, às ${val("hora")}. Total ${brl(s.p[p.id])}, pago no local.`;
   $("ok").classList.add("show");$("ok").focus();
 });
+// Envio real: mesma chave para o mesmo corpo (reenvio/duplo toque não duplica); corpo novo = chave nova.
+async function enviar(s,p){
+  const corpo={loja:LOJA,servico:s.id,inicio:val("hora"),pet:$("pet").value.trim(),cliente:$("cliente").value.trim()};
+  const txt=JSON.stringify(corpo);if(txt!==CHAVE_CORPO){CHAVE=crypto.randomUUID();CHAVE_CORPO=txt}
+  const b=$("btn-confirmar");b.disabled=true;
+  try{const r=await fetch("/reservas",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":CHAVE},body:txt});
+    const j=await r.json().catch(()=>({}));
+    if(!(r.status===201||r.status===200)||typeof j.id!=="string"||j.inicio!==corpo.inicio)
+      throw new Error(r.status===409?"Esse horário acabou de ser ocupado. Escolha outro.":"Não foi possível confirmar a reserva. Nada foi gravado; tente de novo.");
+    $("ok-txt").textContent=`${s.nome} para ${corpo.pet} (porte ${p.nome.toLowerCase()}) em ${fmtData($("data").value)}, às ${horaLoja(j.inicio)}. Total de ${brl(s.p[p.id])}, pago no local.`;
+    $("ok-id").textContent=j.id;$("ok").classList.add("show");$("ok").focus();
+  }catch(err){$("e-envio").textContent=err.message||"Falha ao enviar.";if(err.message&&err.message.startsWith("Esse"))renderSlots(true)}
+  finally{b.disabled=false}
+}
+if(API){
+  $("aviso-txt").innerHTML="<b>Demonstração conectada.</b> Petshop fictício: a reserva é enviada à API da Agenda e gravada no banco de teste.";
+  $("sub-agendar").textContent="Quatro passos. Ao confirmar, a reserva é enviada e gravada; a loja a vê no painel.";
+  $("rotulo-ocupacao").textContent="Horários livres consultados na agenda da loja.";
+  $("bloco-cliente").hidden=false;$("ok-titulo").textContent="Reserva confirmada";
+  $("ok-nota").innerHTML='Código da reserva: <b id="ok-id"></b>. Dados fictícios de teste.';
+}
 renderSlots();
 </script>
 </body>

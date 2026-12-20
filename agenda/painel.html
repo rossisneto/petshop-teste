@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da loja · Agenda (demonstração)</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#faf8f5;color:#222}
+.wrap{max-width:960px;margin:0 auto;padding:24px}
+.demo{background:#fff4e5;padding:8px 24px;font-size:14px}
+form{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}
+label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+input,button{font:inherit;padding:8px 10px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e5e0d8;font-size:14px}
+code{font-size:12px}
+.erro{color:#a40000;font-weight:600}
+</style>
+</head>
+<body>
+<div class="demo" role="note"><b>Demonstração.</b> Painel de loja fictícia; dados de teste lidos da API da Agenda.</div>
+<main class="wrap">
+  <h1>Reservas do dia</h1>
+  <form id="filtro">
+    <label for="loja">Loja<input id="loja" name="loja" required pattern="[a-z0-9-]{1,40}"></label>
+    <label for="data">Data<input id="data" name="data" type="date" required></label>
+    <button type="submit">Ver reservas</button>
+  </form>
+  <p id="estado" role="status" aria-live="polite"></p>
+  <table id="tabela" hidden>
+    <thead><tr><th>Horário</th><th>Serviço</th><th>Pet</th><th>Cliente</th><th>Código</th></tr></thead>
+    <tbody id="linhas"></tbody>
+  </table>
+</main>
+<script>
+// Painel da loja (issue #23): lê GET /painel/reservas da mesma origem. Horários exibidos no fuso da loja.
+// Falha fechada: filtro ausente/malformado ou resposta inválida = nenhuma reserva exibida, com erro explícito.
+const $=id=>document.getElementById(id),FUSO="America/Sao_Paulo";
+const q=new URLSearchParams(location.search);$("loja").value=q.get("loja")||"";$("data").value=q.get("data")||"";
+const hora=i=>new Date(i).toLocaleTimeString("pt-BR",{timeZone:FUSO,hour:"2-digit",minute:"2-digit"});
+function celula(tr,t,cls){const td=document.createElement("td");if(cls){const c=document.createElement("code");c.textContent=t;td.append(c)}else td.textContent=t;tr.append(td)}
+// Respostas fora de ordem: cada consulta recebe uma geração; a anterior é abortada e qualquer resposta que não seja
+// da geração atual, ou cuja loja/data não confira com o filtro vigente, é descartada. A tabela é trocada de uma vez.
+let geracao=0,emCurso=null;
+async function carregar(){
+  const minha=++geracao;if(emCurso)emCurso.abort();const ctl=new AbortController();emCurso=ctl;
+  const loja=$("loja").value.trim(),data=$("data").value;$("tabela").hidden=true;$("linhas").replaceChildren();$("estado").className="";
+  if(!/^[a-z0-9-]{1,40}$/.test(loja)||!/^\d{4}-\d{2}-\d{2}$/.test(data)){$("estado").className="erro";$("estado").textContent="Informe loja e data.";return}
+  $("estado").textContent="Carregando…";
+  const vigente=()=>minha===geracao&&$("loja").value.trim()===loja&&$("data").value===data;
+  try{const r=await fetch(`/painel/reservas?loja=${encodeURIComponent(loja)}&data=${data}`,{signal:ctl.signal});const j=await r.json();
+    if(!vigente())return;
+    if(!r.ok||!j||!Array.isArray(j.reservas)||j.loja!==loja||j.data!==data)throw new Error(j&&j.erro||"resposta_invalida");
+    const novas=j.reservas.map(x=>{const tr=document.createElement("tr");tr.dataset.id=x.id;
+      celula(tr,`${hora(x.inicio)}–${hora(x.fim)}`);celula(tr,x.servico);celula(tr,x.pet);celula(tr,x.cliente);celula(tr,x.id,true);return tr});
+    $("linhas").replaceChildren(...novas);
+    $("tabela").hidden=novas.length===0;$("estado").textContent=novas.length?`${novas.length} reserva(s) ativa(s).`:"Nenhuma reserva ativa nesta data.";
+  }catch(e){if(!vigente())return;$("linhas").replaceChildren();$("tabela").hidden=true;$("estado").className="erro";$("estado").textContent="Não foi possível carregar as reservas ("+String(e.message).slice(0,60)+")."}
+  finally{if(emCurso===ctl)emCurso=null}
+}
+$("filtro").addEventListener("submit",e=>{e.preventDefault();history.replaceState(null,"",`?loja=${encodeURIComponent($("loja").value.trim())}&data=${$("data").value}`);carregar()});
+carregar();
+</script>
+</body>
+</html>
